@@ -1,6 +1,16 @@
 # Second Thoughts — The Evening Shift (Stall 09)
 
+[![Live on GitHub Pages](https://img.shields.io/badge/Live%20Simulation-GitHub%20Pages-222222?style=for-the-badge&logo=githubpages)](https://ajtechstyles.github.io/cyber_wall_interactive/)
+[![Scam Shield App](https://img.shields.io/badge/Scam%20Shield%20Scanner-Vercel-0e6b58?style=for-the-badge&logo=vercel)](https://cyber-wall-interactive.vercel.app)
+[![Demo Branch](https://img.shields.io/badge/Branch-CYBER--WALL--PROJECT--DEMO-145850?style=for-the-badge&logo=github)](https://github.com/AJTECHSTYLES/cyber_wall_interactive/tree/CYBER-WALL-PROJECT-DEMO)
+
 An interactive, browser-based cyber-fraud awareness simulation that lets players experience how common online scams unfold, rewind to investigate red flags, and practice safe real-world reporting—using fictional demo balances.
+
+### 🔗 Project Connections
+- **Live Simulation (`main` branch · GitHub Pages):** https://ajtechstyles.github.io/cyber_wall_interactive/
+- **Scam Shield Scanner (`CYBER-WALL-PROJECT-DEMO` · Vercel):** https://cyber-wall-interactive.vercel.app
+- **Scam Shield Case Desk (`CYBER-WALL-PROJECT-DEMO` · Vercel):** https://cyber-wall-interactive.vercel.app/case-desk.html
+- **Scam Shield Source Branch:** https://github.com/AJTECHSTYLES/cyber_wall_interactive/tree/CYBER-WALL-PROJECT-DEMO
 
 ---
 
@@ -110,5 +120,7 @@ flowchart TD
 
 ## 🚀 Running & Hosting
 
-- **Run locally:** Open `Evening-Shift-Stall-09 (1).html` (or `index.html`) directly in any modern web browser—no server or build step required.
-- **Host on GitHub Pages:** Rename the file to `index.html`, push it to a GitHub repository, and enable **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)**.
+- **Live GitHub Pages (`main`):** https://ajtechstyles.github.io/cyber_wall_interactive/
+- **Live Scam Shield (`CYBER-WALL-PROJECT-DEMO`):** https://cyber-wall-interactive.vercel.app
+- **Run locally:** Open `index.html` directly in any modern web browser—no server or build step required.
+- **Host on GitHub Pages:** Ensure `index.html` is on `main` and enable **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)**.
