@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.next/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.git/
+docs/prototype/

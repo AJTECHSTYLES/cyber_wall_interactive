@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Case desk · Scam Shield</title>
+<style>
+:root{--ink:#142b2d;--muted:#4d6568;--green:#0a6b5c;--green-dark:#074b40;--cream:#eef4ef;--line:#c6d7cf;--shadow-sm:0 6px 14px rgba(16,60,57,.08),0 2px 4px rgba(16,60,57,.04);--shadow-3d:0 18px 38px rgba(13,52,46,.13),0 6px 14px rgba(13,52,46,.07),inset 0 1px 0 rgba(255,255,255,.9);--shadow-pop:0 24px 52px rgba(13,52,46,.18),0 8px 20px rgba(13,52,46,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 12%,#dff0e7 0%,transparent 42%),radial-gradient(circle at 92% 88%,#d7eae1 0%,transparent 45%),var(--cream);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(135deg,#0d3a37,#145850);color:#fff;padding:15px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 8px 24px rgba(10,40,38,.22)}
+.hdr-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header a,.hdr-btn{color:#e6faf4;text-decoration:none;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);font:600 .92rem/1.2 inherit;cursor:pointer;box-shadow:none;transition:transform .16s ease,background .16s ease}
+header a:hover,.hdr-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px);box-shadow:none}
+header b{letter-spacing:.03em;font-size:1.15rem}
+main{max-width:1180px;margin:auto;padding:28px 22px 72px}
+.hero{background:linear-gradient(135deg,#11413d,#185f55);color:#fff;border-radius:26px;padding:clamp(26px,4.5vw,50px);position:relative;overflow:hidden;isolation:isolate;box-shadow:var(--shadow-pop)}
+.hero:after{content:"";position:absolute;right:-90px;bottom:-220px;width:500px;height:500px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 24px,#72bfa848 25px 26px);z-index:-1}
+h1{font:700 clamp(2.3rem,5.5vw,4.3rem)/1.03 Georgia,serif;letter-spacing:-.04em;margin:.18em 0;text-shadow:0 4px 14px rgba(0,0,0,.22)}
+.hero p{max-width:52ch;color:#e4f0e8;margin-bottom:0}
+.ref{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:999px;font:600 .8rem/1.4 monospace;color:#d9ef9c;margin-right:8px}
+.session-tag{display:inline-block;background:#fef08a;color:#713f12;padding:4px 11px;border-radius:999px;font:700 .78rem/1.4 sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.9fr);gap:24px;margin-top:24px}
+article,aside>section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:20px;box-shadow:var(--shadow-3d);transition:transform .2s ease,box-shadow .2s ease}
+article:hover,aside>section:hover{transform:translateY(-2px);box-shadow:var(--shadow-pop)}
+aside>section:first-child{background:linear-gradient(155deg,#f3f7e6,#e9f1d6)}
+h2{font:700 1.5rem Georgia,serif;margin:0 0 14px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;border:1.5px solid #a3bdb4;border-radius:12px;padding:.75rem;background:#fbfdfc;color:var(--ink);font:inherit;box-shadow:inset 0 2px 5px rgba(16,60,57,.05);transition:border-color .16s ease,box-shadow .16s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:inset 0 2px 5px rgba(16,60,57,.05),0 0 0 4px rgba(10,107,92,.14)}
+textarea{resize:vertical}
+button{background:linear-gradient(180deg,#128371,var(--green));color:#fff;border:0;border-radius:12px;padding:.75rem 1.2rem;font:600 .98rem/1.3 inherit;cursor:pointer;box-shadow:0 5px 0 var(--green-dark),0 10px 18px rgba(10,107,92,.24);transition:transform .14s ease,box-shadow .14s ease}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 var(--green-dark),0 14px 22px rgba(10,107,92,.3)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--green-dark),0 4px 10px rgba(10,107,92,.2)}
+.secondary{background:linear-gradient(180deg,#ffffff,#f2f7f5);color:var(--green-dark);border:1.5px solid #9ec2b7;box-shadow:0 4px 0 #c1d5ce,0 6px 14px rgba(16,60,57,.08)}
+.secondary:hover:not(:disabled){box-shadow:0 6px 0 #c1d5ce,0 10px 18px rgba(16,60,57,.14)}
+.secondary:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #c1d5ce}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ce8014;outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.note,small{color:var(--muted);font-size:.9rem}
+.item{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:10px 0}
+.item span{flex:1}
+.item button{font-size:.85rem;padding:.45rem .8rem}
+.check{font-weight:400;display:flex;gap:9px;align-items:baseline;margin-top:14px}
+.check input{width:auto;accent-color:var(--green);transform:scale(1.15)}
+#status{font-weight:600;color:var(--green-dark)}
+.upload{border:2px dashed #6e9489;background:#f4faf7;cursor:pointer}
+#checklist{padding-left:1.15rem}#checklist li{margin:8px 0}
+a{color:var(--green)}
+/* 3D Scam Assessment Pop-up Card */
+.assess-pop{margin-top:18px;border-radius:18px;padding:18px 20px;background:linear-gradient(155deg,#ffffff,#f2faf6);border:1.5px solid #9ecbc0;box-shadow:0 18px 34px rgba(10,80,68,.16),0 4px 10px rgba(10,80,68,.08),inset 0 1px 0 #fff;animation:popIn .3s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes popIn{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.assess-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.86rem;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.lvl-Low{background:#e3f5ec;color:#0e5f3d}.lvl-Moderate{background:#fff3d6;color:#8a5600}.lvl-High{background:#ffe5dc;color:#a63210}.lvl-Critical{background:#ffd7db;color:#990f24}
+.bar-track{height:11px;background:#dce9e3;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.1)}
+.bar-fill{height:100%;width:0;border-radius:999px;transition:width .45s ease;background:linear-gradient(90deg,#16a34a,#eab308,#ea580c,#dc2626)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chip{background:#e6f4ee;color:#0d4d40;border:1px solid #b5dad0;padding:4px 11px;border-radius:999px;font-size:.84rem;font-weight:600;box-shadow:0 2px 4px rgba(16,60,57,.06)}
+.money-alert{background:linear-gradient(145deg,#fff3f2,#ffe4e1);border:1.5px solid #e38780;border-radius:14px;padding:13px 15px;margin:12px 0;color:#7f1d1d;font-weight:600;box-shadow:0 8px 18px rgba(166,40,30,.12)}
+.measures{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.measures li{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:.93rem;box-shadow:0 2px 6px rgba(16,60,57,.05)}
+.measures input{width:auto;margin-top:4px;accent-color:var(--green);transform:scale(1.1)}
+/* 3D Connection Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(12,34,31,.48);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal-backdrop[hidden]{display:none}
+.modal-card{width:100%;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 30px 70px rgba(10,36,33,.32),inset 0 1px 0 #fff;animation:popIn .24s ease}
+@media(max-width:720px){main{padding:15px 12px}.layout{display:flex;flex-direction:column;gap:0}.hero{border-radius:18px}header{padding:12px 16px}}
+</style>
+<header>
+  <b>◈ &nbsp;Scam Shield</b>
+  <div class="hdr-actions">
+    <button type="button" class="hdr-btn" id="openConnBtn">⚙ Connection settings</button>
+    <a id="scanLink" href="/scanner.html" target="_blank" rel="noopener">Message scanner ↗</a>
+  </div>
+</header>
+<main>
+<div class="hero">
+  <span class="ref" id="ref"></span><span id="sessionTag" class="session-tag" hidden>CASE TAKING SESSION ACTIVE</span>
+  <h1>Case desk</h1>
+  <p>Describe what happened—Scam Shield automatically identifies the scam type, evaluates money/security risk, gives you immediate protective measures, and prepares your case report.</p>
+</div>
+<div class="layout">
+  <div>
+    <article>
+      <h2>Incident details</h2>
+      <label for="incident">Describe what happened or paste the scam message</label>
+      <textarea rows="5" maxlength="8000" id="incident" placeholder="Paste the suspicious message or describe what happened (e.g., paid money, asked for OTP, installed AnyDesk, scanned QR)..."></textarea>
+      <div class="actions">
+        <button type="button" id="analyzeBtn">Identify scam &amp; measures</button>
+      </div>
+      <div id="assessment" class="assess-pop" hidden>
+        <div class="assess-head">
+          <strong style="font-size:1.05rem">Automatic Scam Assessment</strong>
+          <span id="potBadge" class="badge lvl-Low">Low potential</span>
+        </div>
+        <div class="bar-track"><div id="potBar" class="bar-fill"></div></div>
+        <p id="potSummary" style="margin:10px 0 6px;font-weight:500"></p>
+        <div id="moneyAlert" class="money-alert" hidden></div>
+        <div id="scamChips" class="chips"></div>
+        <strong style="display:block;margin-top:10px;font-size:.95rem">Necessary protective measures:</strong>
+        <ul id="measureList" class="measures"></ul>
+      </div>
+      <label for="type">Detected category (auto-selected, editable)</label>
+      <select id="type"></select>
+    </article>
+
+    <article>
+      <h2>Evidence folder</h2>
+      <ul id="checklist"></ul>
+      <label for="files">Add redacted evidence copies</label>
+      <input class="upload" type="file" multiple id="files" accept=".png,.jpg,.jpeg,.pdf,.txt">
+      <p class="note">PNG, JPG, PDF or TXT · 8 MiB total. Cover passwords, OTPs and unrelated personal details before adding files. Keep originals separately.</p>
+      <div id="items"></div>
+    </article>
+
+    <article>
+      <h2>Email draft</h2>
+      <label for="dest">Send to</label>
+      <select id="dest"><option>Platform support</option><option>Bank fraud team</option><option>Cybercrime police</option><option>Campus reporting team</option><option>Other recipient</option></select>
+      <label for="address">Recipient email</label>
+      <input type="email" id="address" placeholder="Address from the recipient’s official website">
+      <label for="body">Email body</label>
+      <textarea rows="8" id="body"></textarea>
+      <p class="note">Your incident details, automatic risk assessment, and evidence index appear below this text in the exported email.</p>
+      <label class="check"><input id="reviewed" type="checkbox">I reviewed the address and the files selected for this case.</label>
+      <div class="actions">
+        <button id="draft">Download email with evidence</button>
+        <button class="secondary" id="mail">Open email app · text only</button>
+      </div>
+      <p class="note">Open the downloaded .eml in a compatible mail app and review it before sending. Some apps open .eml in read-only mode.</p>
+    </article>
+  </div>
+
+  <aside>
+    <section>
+      <h2>Case summary</h2>
+      <p id="summary" style="font-weight:600"></p>
+      <p id="riskSummary" class="note"></p>
+      <p id="count"></p>
+      <button class="secondary" id="manifest">Save evidence index</button>
+      <p class="note">The index records filenames, sizes, SHA-256 fingerprints, and the scam risk summary. The email file contains the selected copies.</p>
+    </section>
+    <section>
+      <h2>Private workspace</h2>
+      <p>Files stay in this browser tab while you prepare the report. Download your case before closing or refreshing.</p>
+      <p id="connInfo" class="note"></p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </aside>
+</div>
+</main>
+
+<div id="connModal" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="connTitle">
+    <h2 id="connTitle" style="margin:0 0 8px">Connection &amp; Reporting Settings</h2>
+    <p class="note" style="margin:0 0 10px">Configure your scanner endpoint and default official reporting destination.</p>
+    <label for="cfgEndpoint">Scanner API Endpoint (leave blank for local server)</label>
+    <input type="url" id="cfgEndpoint" placeholder="http://127.0.0.1:8765">
+    <label for="cfgRecipient">Default Reporting Destination</label>
+    <select id="cfgRecipient">
+      <option value="">Auto-select by scam type (Recommended)</option>
+      <option>Cybercrime police</option>
+      <option>Bank fraud team</option>
+      <option>Platform support</option>
+      <option>Campus reporting team</option>
+      <option>Other recipient</option>
+    </select>
+    <label for="cfgEmail">Saved Official Reporting Email (optional)</label>
+    <input type="email" id="cfgEmail" placeholder="e.g. fraud-desk@yourbank.example">
+    <p id="connTestMsg" style="font-weight:600;color:var(--green-dark);min-height:1.3em;margin:10px 0 0"></p>
+    <div class="actions">
+      <button type="button" id="saveConnBtn">Save settings</button>
+      <button type="button" class="secondary" id="testConnBtn">Test connection</button>
+      <button type="button" class="secondary" id="closeConnBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CFG_KEY='scamShieldSettings', CASE_KEY='scamShieldPendingCase';
+const types={'Job or task offer':['Original job listing or recruiter message','Fee request and promised work or earnings','Payment receipt if money was sent'],'Payment or investment':['Transaction date, amount and reference','Message promising returns or requesting payment','Redacted receipt or statement excerpt'],'Account or identity impersonation':['Sender address, number or profile','Message claiming to be an official representative','Account alert and time of contact'],'Shopping or delivery':['Listing or order confirmation','Seller messages and tracking details','Receipt or refund request'],'Other incident':['Original message and time received','Relevant account or listing details','Redacted proof of any loss']};
+const requests={'Platform support':'Please review the account or listing and preserve the relevant records.','Bank fraud team':'Please review the reported transaction and advise me on protective steps.','Cybercrime police':'Please review this incident and provide an acknowledgement.','Campus reporting team':'Please review this incident and advise me on the next reporting step.','Other recipient':'Please review this incident and advise me on the next steps.'};
+const ref='SS-'+crypto.randomUUID().slice(0,8).toUpperCase(), files=[];let busy=false,previousTemplate='',lastAssessment=null,scanTimer=null;
+$('ref').textContent='CASE '+ref;if(location.protocol==='file:')$('scanLink').hidden=true;
+for(const name of Object.keys(types))$('type').add(new Option(name,name));
+
+function getCfg(){try{return JSON.parse(localStorage.getItem(CFG_KEY)||'{}')}catch(_){return {}}}
+function saveCfg(c){localStorage.setItem(CFG_KEY,JSON.stringify(c))}
+function apiBase(){const b=(getCfg().endpoint||'').trim().replace(/\/+$/,'');return b||''}
+function applyCfg(){
+  const c=getCfg();
+  if(c.defaultRecipient&&!new URLSearchParams(location.search).get('session'))$('dest').value=c.defaultRecipient;
+  if(c.defaultEmail&&!$('address').value)$('address').value=c.defaultEmail;
+  $('connInfo').textContent='Connection: '+(c.endpoint?c.endpoint:'Local server (127.0.0.1:8765)');
+}
+
+$('openConnBtn').onclick=()=>{
+  const c=getCfg();
+  el('cfgEndpoint').value=c.endpoint||'';
+  el('cfgRecipient').value=c.defaultRecipient||'';
+  el('cfgEmail').value=c.defaultEmail||'';
+  el('connTestMsg').textContent='';
+  el('connModal').hidden=false;
+};
+function el(id){return document.getElementById(id)}
+$('closeConnBtn').onclick=()=>$('connModal').hidden=true;
+$('saveConnBtn').onclick=()=>{
+  const prev=getCfg();
+  saveCfg({...prev,endpoint:$('cfgEndpoint').value.trim(),defaultRecipient:$('cfgRecipient').value,defaultEmail:$('cfgEmail').value.trim()});
+  applyCfg();template();update();
+  $('connModal').hidden=true;
+};
+$('testConnBtn').onclick=async()=>{
+  const base=$('cfgEndpoint').value.trim().replace(/\/+$/,'');
+  $('connTestMsg').textContent='Testing connection…';
+  try{
+    const res=await fetch((base||'')+'/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'connection health test'})});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    $('connTestMsg').textContent='Connected successfully ('+(base||'local server')+').';
+  }catch(err){$('connTestMsg').textContent='Connection failed: '+err.message}
+};
+
+function offlineFallbackScan(text){
+  const t=text.toLowerCase(),flags=[],measures=[];
+  let cat='Other incident',score=15,rec='Platform support';
+  const rules=[
+    [/\b(pay|deposit|send|transfer)\b.{0,40}(fee|registration|training|visa|processing)/i,'Advance fee','Job or task offer',40,'Do not pay upfront fees; save transaction IDs and report to 1930 / cybercrime.gov.in.'],
+    [/\b(like|rate|review|subscribe)\b.{0,40}(earn|commission|task|telegram)/i,'Task commission','Job or task offer',42,'Stop all prepaid tasks immediately and preserve chat screenshots.'],
+    [/\b(share|send|enter|tell)\b.{0,25}(otp|pin|password|cvv|kyc)/i,'Credential request','Account or identity impersonation',55,'Call your bank immediately to freeze cards/UPI and change passwords from a clean device.'],
+    [/\b(anydesk|teamviewer|quicksupport|\.apk)\b/i,'Unknown app or remote access','Account or identity impersonation',60,'Disconnect internet, uninstall the app immediately, and alert your bank.'],
+    [/digital arrest|customs|cbi|police.{0,30}(arrest|warrant|fine)/i,'Impersonation threat','Account or identity impersonation',55,'Hang up immediately—no agency conducts digital arrests over calls.'],
+    [/\b(qr|collect request)\b.{0,35}(receive|cashback|refund)/i,'Shopping or QR payment trick','Shopping or delivery',45,'Never scan a QR or enter UPI PIN to receive money.']
+  ];
+  for(const [re,lbl,c,w,m] of rules){if(re.test(t)){flags.push(lbl);cat=c;score=Math.min(95,Math.max(score,w)+(flags.length-1)*12);measures.push(m);}}
+  const fin=/(?:₹|\brs\b|\binr\b|\bupi\b|\butr\b|\bbank\b|\bpaid\b|\bdebited\b|\blost\b|\bmoney\b)/i.test(t)&&flags.length>0;
+  const level=score>=75?'Critical':score>=52?'High':flags.length?'Moderate':'Low';
+  if(fin)rec='Bank fraud team';else if(score>=52)rec='Cybercrime police';
+  return {flags,suggested_category:cat,financial_risk:fin,report_recommended:score>=52||fin,recommended_recipient:rec,escalation_reason:fin?'Serious financial/money risk detected—take immediate protective measures and report to your bank or 1930.':'',potential:{level,score,summary:flags.length?`${level} scam potential (${score}/100): matches ${flags.join(', ')}.`:'No known scam pattern matched yet—verify sender independently.',impacts:[]},measures:measures.length?measures:['Verify the sender independently before paying or sharing details.']};
+}
+
+function renderAssessment(r){
+  lastAssessment=r;
+  const pot=r.potential||{level:'Low',score:15,summary:'',impacts:[]};
+  $('potBadge').className='badge lvl-'+pot.level;
+  $('potBadge').textContent=pot.level+' potential · '+pot.score+'/100';
+  $('potBar').style.width=Math.max(8,pot.score)+'%';
+  $('potSummary').textContent=pot.summary||'';
+  if(r.financial_risk||r.report_recommended){
+    $('moneyAlert').textContent='⚠ '+(r.escalation_reason||'Serious scam / financial risk detected. Complete the measures below and submit this report.');
+    $('moneyAlert').hidden=false;
+  }else{$('moneyAlert').hidden=true}
+  const chips=[...(r.flags||[]),...(pot.impacts||[])];
+  $('scamChips').replaceChildren(...chips.map(c=>{const s=document.createElement('span');s.className='chip';s.textContent=c;return s}));
+  $('measureList').replaceChildren(...(r.measures||[]).map(m=>{const li=document.createElement('li');const cb=document.createElement('input');cb.type='checkbox';const sp=document.createElement('span');sp.textContent=m;li.append(cb,sp);return li}));
+  if(r.suggested_category&&types[r.suggested_category])$('type').value=r.suggested_category;
+  if(r.recommended_recipient&&!getCfg().defaultRecipient){$('dest').value=r.recommended_recipient;template();}
+  $('assessment').hidden=false;
+  update();
+}
+
+async function analyzeIncident(){
+  const text=$('incident').value.trim();
+  if(text.length<6){$('assessment').hidden=true;lastAssessment=null;update();return}
+  if(location.protocol==='file:'){renderAssessment(offlineFallbackScan(text));return}
+  try{
+    const res=await fetch(apiBase()+'/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    if(res.ok){renderAssessment(await res.json());return}
+  }catch(_){}
+  renderAssessment(offlineFallbackScan(text));
+}
+
+$('analyzeBtn').onclick=()=>analyzeIncident();
+$('incident').oninput=()=>{invalidate();clearTimeout(scanTimer);scanTimer=setTimeout(analyzeIncident,550)};
+
+function update(){
+  const kind=$('type').value;
+  $('summary').textContent=kind+' → '+$('dest').value;
+  $('riskSummary').textContent=lastAssessment?('Potential: '+lastAssessment.potential.level+' ('+lastAssessment.potential.score+'/100)'+(lastAssessment.flags?.length?' · Detected: '+lastAssessment.flags.join(', '):'')):'Describe the incident to auto-detect scam type & risk potential.';
+  $('checklist').replaceChildren(...types[kind].map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
+  $('count').textContent=files.length+' evidence file'+(files.length===1?'':'s');
+  $('items').replaceChildren(...files.map((f,i)=>{const row=document.createElement('div');row.className='item';const name=document.createElement('span');name.textContent=f.name+' · '+Math.ceil(f.size/1024)+' KiB';const b=document.createElement('button');b.className='secondary';b.textContent='Remove';b.setAttribute('aria-label','Remove '+f.name);b.onclick=()=>{files.splice(i,1);invalidate();update()};row.append(name,b);return row}));
+}
+function template(){const next='Hello,\n\n'+requests[$('dest').value]+'\n\nCase reference: '+ref;if(!$('body').value||$('body').value===previousTemplate)$('body').value=next;previousTemplate=next}
+function invalidate(){$('reviewed').checked=false;$('status').textContent=''}
+$('type').onchange=()=>{invalidate();update()};$('dest').onchange=()=>{invalidate();if(!getCfg().defaultEmail)$('address').value='';template();update()};
+for(const id of ['address','body'])$(id).oninput=invalidate;
+$('files').onchange=async()=>{if(busy)return;busy=true;const picker=$('files');picker.disabled=true;invalidate();try{const added=[];let total=files.reduce((s,f)=>s+f.size,0);for(const f of picker.files){if(!/\.(png|jpe?g|pdf|txt)$/i.test(f.name))throw Error('Choose PNG, JPG, PDF or TXT evidence.');total+=f.size;if(total>8*1024*1024||files.length+added.length>=16)throw Error('Choose up to 16 files totalling 8 MiB.');const bytes=new Uint8Array(await f.arrayBuffer());const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if([...files,...added].some(x=>x.hash===hash))continue;added.push({name:f.name,size:f.size,hash,bytes})}files.push(...added);update()}catch(e){$('status').textContent=e.message}finally{busy=false;picker.disabled=false;picker.value=''}};
+function index(){return {case:ref,category:$('type').value,recipientRole:$('dest').value,assessment:lastAssessment?{potential:lastAssessment.potential,flags:lastAssessment.flags,financial_risk:lastAssessment.financial_risk,measures:lastAssessment.measures}:null,incident:$('incident').value,evidence:files.map(({name,size,hash})=>({name,bytes:size,sha256:hash}))}}
+function save(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('manifest').onclick=()=>{if(busy)return;save(JSON.stringify(index(),null,2),ref+'-index.json','application/json');$('status').textContent='Evidence index prepared.'};
+function base64(bytes){let str='';for(let i=0;i<bytes.length;i+=16384)str+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(str).match(/.{1,76}/g)?.join('\r\n')||''}
+function message(){
+  const assessText=lastAssessment?('\n\nAssessment: '+lastAssessment.potential.level+' ('+lastAssessment.potential.score+'/100)'+(lastAssessment.flags?.length?' · '+lastAssessment.flags.join(', '):'')):'';
+  return $('body').value+'\n\nIncident: '+$('type').value+assessText+'\n'+$('incident').value+'\n\nEvidence:\n'+(files.map((f,i)=>(i+1)+'. '+f.name+' · SHA-256 '+f.hash).join('\n')||'No files selected.');
+}
+function prepare(withFiles){try{if(busy)throw Error('Wait for the evidence fingerprints.');const addr=$('address').value.trim();if(!/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(addr)||!$('address').checkValidity())throw Error('Enter one email address from an official source.');if(!$('incident').value.trim())throw Error('Describe what happened before preparing the email.');if(!$('reviewed').checked)throw Error('Review the recipient and evidence, then tick the confirmation.');const subject=ref+' | '+$('type').value;
+if(!withFiles){const uri='mailto:'+addr+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message());if(uri.length>1900)throw Error('This draft is too long for an email link. Download the email with evidence instead.');location.href=uri;return}
+const boundary='shield_'+crypto.randomUUID();const parts=['X-Unsent: 1','To: '+addr,'Subject: '+subject,'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64','',base64(new TextEncoder().encode(message()))];for(const f of files){const encoded=encodeURIComponent(f.name).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16));parts.push('--'+boundary,'Content-Type: application/octet-stream',"Content-Disposition: attachment; filename*=UTF-8''"+encoded,'Content-Transfer-Encoding: base64','',base64(f.bytes))}parts.push('--'+boundary+'--','');save(parts.join('\r\n'),ref+'.eml','message/rfc822');$('status').textContent='Email file prepared. Open it in your mail app to review and send.'}catch(e){$('status').textContent=e.message;$('status').scrollIntoView({block:'nearest'})}}
+$('draft').onclick=()=>prepare(true);$('mail').onclick=()=>prepare(false);
+
+applyCfg();template();update();
+if(new URLSearchParams(location.search).get('session')==='1'){
+  try{
+    const pending=JSON.parse(localStorage.getItem(CASE_KEY)||'null');
+    if(pending&&pending.message){
+      $('incident').value=pending.message;
+      $('sessionTag').hidden=false;
+      if(pending.scan)renderAssessment(pending.scan);
+      else analyzeIncident();
+    }
+  }catch(_){}
+}
+</script></html>

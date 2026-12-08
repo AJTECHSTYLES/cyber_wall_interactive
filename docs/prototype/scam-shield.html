@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scam Shield: scan a message, link the campaign</title>
+<meta name="claude:search" content="A scam message scanner. Paste a job offer, investment pitch or task message to get red flags and extracted UPI IDs, phone numbers, domains and Telegram handles. Reports that share an identifier are linked into campaigns on an evidence board. Also known as a fraud campaign graph or scam checker demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#eef1f4;--ink:#14202e;--mut:#566475;--card:#fff;--line:#d3dae2;--red:#c9302c;--amb:#a86a0c;--ok:#2f6f56;--acc:#1d4ed8;--chip:#e6ecf3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--ink:#e6edf5;--mut:#98a6b8;--card:#172230;--line:#2b394a;--red:#ff6b64;--amb:#e0a43a;--ok:#5fc19a;--acc:#7aa2ff;--chip:#223246;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1621;--ink:#e6edf5;--mut:#98a6b8;--card:#172230;--line:#2b394a;--red:#ff6b64;--amb:#e0a43a;--ok:#5fc19a;--acc:#7aa2ff;--chip:#223246;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Public Sans',system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 48px}
+h1{font:700 clamp(30px,6vw,46px)/1.05 'Space Grotesk',system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+h2{font:700 22px/1.2 'Space Grotesk',system-ui,sans-serif;margin:0 0 10px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+textarea{width:100%;min-height:150px;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:400 15px/1.45 'Public Sans',sans-serif;resize:vertical}
+button{font:600 15px 'Public Sans',sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.mut{color:var(--mut);font-size:14px}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:600;color:#fff}
+.chip{display:inline-block;background:var(--chip);border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;font:500 13px 'IBM Plex Mono',monospace;word-break:break-all}
+ul{margin:8px 0;padding-left:20px}
+.camp{margin-top:14px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:400 13px/1.5 'IBM Plex Mono',monospace}
+svg{width:100%;height:auto;display:block}
+.ov{overflow-x:auto}
+svg text{fill:var(--ink);font:500 12px 'IBM Plex Mono',monospace}.ln{stroke:var(--red);stroke-width:1.6}.nd{fill:var(--card);stroke:var(--line)}.na{stroke:var(--red)}svg .cap{font:700 13px 'Space Grotesk',sans-serif}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px}label{display:block;font-size:14px;color:var(--mut)}input,select{width:100%;box-sizing:border-box;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:400 15px 'Public Sans',sans-serif}.ev label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:15px;margin:4px 0}.ev input{width:auto;margin-top:5px}.pk{margin-top:16px}.pk textarea{min-height:200px;font:400 13px/1.5 'IBM Plex Mono',monospace}a.btn{font:600 15px 'Public Sans',sans-serif;border-radius:8px;border:1px solid var(--line);padding:9px 14px;color:var(--ink);text-decoration:none}ol.flow{padding-left:22px}ol.flow li{margin:6px 0}
+</style></head><body><div class="wrap">
+<h1>Scam Shield</h1>
+<p class="lead">Paste a suspicious job offer, task message or investment pitch. You get the red flags and the identifiers hiding in it, and any reports that share an identifier are linked into one campaign. Everything runs in your browser; nothing is sent anywhere.</p>
+<div class="grid">
+<section class="card"><h2>Scan a job offer or message</h2>
+<textarea id="in" aria-label="Job offer or message to scan" placeholder="Paste the job offer, WhatsApp or Telegram message here"></textarea>
+<div class="fgrid" style="margin-top:10px"><label>Company name (optional)<input id="j-co"></label><label>Recruiter email (optional)<input id="j-em"></label><label>Company website (optional)<input id="j-web"></label></div>
+<div class="row"><button class="main" id="go">Scan and save report</button><span class="mut">Try a sample:</span>
+<button data-s="0">Message A</button><button data-s="1">Message B</button><button data-s="2">Message C</button><button data-s="3">Job offer D</button></div>
+<p class="mut">Samples are invented. Load all three, scanning each, to see them link.</p></section>
+<section class="card" aria-live="polite"><h2>Result</h2><div id="out" class="mut">Paste a message and choose Scan and save report.</div></section>
+</div>
+<section class="card camp"><h2>Campaign board</h2>
+<div id="board" class="ov"></div><div id="camps"></div>
+<div class="row"><button id="clr">Clear reports</button><span class="mut" id="cnt"></span></div></section>
+<section class="card camp" id="inc"><h2>Report an incident</h2>
+<p class="mut">The official route is the national portal cybercrime.gov.in or the helpline 1930. The drafts below prepare what you will say there, and emails to the police station and your bank add pressure and a paper trail. Details stay in this browser.</p>
+<h2 style="font-size:18px">What to do, in order</h2>
+<ol class="flow"><li>Stop paying. Do not share OTPs, PINs or ID documents, and do not delete chats or uninstall apps yet.</li><li>If money moved, call 1930 now. Speed decides whether the receiving account can still be held.</li><li>Tell your bank through its official helpline or app, then email the bank draft below.</li><li>File on cybercrime.gov.in using the details draft, and note the acknowledgement number. A portal complaint is not automatically an FIR.</li><li>Email or visit the cyber crime police station and ask for an FIR to be registered.</li><li>Report the accounts inside the app (Telegram, WhatsApp, Instagram). Report fraud calls and SMS on Sanchar Saathi.</li><li>Secure yourself: change passwords, turn on two-step verification, remove any app you were told to install, and watch your statements.</li></ol>
+<p class="mut"><b>Before accepting any job:</b> a real employer never asks you to pay. Find the company on its own website and call the number listed there. Insist on interviews and offers from an official company email address, not Telegram. Search the company name with the word scam. Treat overseas offers that need an agent and upfront fees as a trafficking risk.</p>
+<div class="fgrid"><label>Your name<input id="f-name"></label><label>Your phone or email<input id="f-contact"></label><label>City and state<input id="f-place"></label><label>First contact (date and time)<input id="f-when"></label>
+<label>Where it started<select id="f-plat"><option>Telegram</option><option>WhatsApp</option><option>Instagram</option><option>Job portal</option><option>SMS or call</option><option>Email</option><option>Other</option></select></label>
+<label>Amount lost in ₹ (0 if none)<input id="f-amt" inputmode="numeric"></label><label>Payment method and transaction IDs (UTR)<input id="f-utr"></label><label>Your bank or UPI app<input id="f-bank"></label>
+<label>Saved report to use<select id="f-rep"></select></label></div>
+<label>What happened, in order<textarea id="f-story" style="min-height:110px" placeholder="Leave empty to use the saved report’s message"></textarea></label>
+<p><b>Evidence checklist</b> <span class="mut">(tick what you have saved)</span></p><div class="ev" id="ev"></div>
+<div class="row"><button class="main" id="mk">Build report pack</button></div>
+<p class="mut">Take the email address from the police station’s or bank’s official website. Never send evidence to an address a stranger gave you, including someone claiming to be police.</p>
+<div id="pack"></div></section>
+<p class="mut">A result is never a guarantee. "No known flags found" only means this tool saw nothing suspicious. Nothing is frozen or reported from one scan; a person reviews every campaign first.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LAB={email:'Email',upi:'UPI ID',phone:'Phone',domain:'Domain',tg:'Telegram',wallet:'Wallet',apk:'APK file'};
+const SAMPLES=["Work from home, earn ₹5000/day! No experience needed. Pay ₹500 registration fee to rahul123@okaxis to activate your account. Join Telegram @taskhub_hr today, limited slots.",
+"Rate products and earn ₹3000 daily. Complete 3 tasks, then deposit ₹1000 prepaid to unlock commission. UPI: Rahul123@OKAXIS. Contact +91 98765 43210",
+"Guaranteed 30% profit! Install our trading app https://www.profit-x-trade.top/app.apk and invest today. Pay tax to withdraw. Support: +91 98765 43210",
+"Congratulations, you are selected as Data Entry Executive at Nexora Global. Work from home, ₹45,000 monthly, no interview needed. Pay ₹1,999 refundable registration and training kit fee. Send your Aadhaar and bank account details. HR on WhatsApp +91 90000 11111. Email: nexora.hr.global@gmail.com"];
+const RULES=[['Asks you to pay first',/deposit|registration fee|prepaid|security fee|refundable|activation fee|top[- ]?up|pay\s*(?:₹|rs\.?|inr)\s*\d+/i,30],
+['Unrealistic daily pay',/(?:₹|rs\.?|inr)\s*\d{3,}\s*(?:\/|per|a)?\s*(?:day|daily)|earn[^.\n]{0,25}daily/i,20],
+['Moves you to Telegram or WhatsApp',/telegram|whatsapp|t\.me\//i,10],
+['Task-for-commission work',/(?:rate|review|like|subscribe|click)[^.\n]{0,25}(?:task|product|video|hotel)|complete\s+\d*\s*tasks?|commission/i,20],
+['Guaranteed or fast returns',/guarantee|double your|\d+\s*%\s*(?:profit|return)|high returns?/i,25],
+['Fee or tax to withdraw',/(?:tax|fee|charge)[^.\n]{0,25}withdraw|withdraw[^.\n]{0,25}(?:tax|fee|charge)/i,30],
+['Pressure to act now',/limited slots?|today only|hurry|immediately|last chance|act now/i,10],
+['No experience or interview needed',/no experience|no interview|no qualification/i,10],
+['Asks for OTP, PIN or ID documents',/\b(?:otp|pin|aadhaar|pan card|passport)\b/i,25],
+['Overseas job with upfront visa or travel',/(?:visa|work permit|abroad|dubai|thailand|cambodia|myanmar|laos)[^.\n]{0,40}(?:job|offer|recruit|hiring)|(?:job|offer|recruit|hiring)[^.\n]{0,40}(?:visa|abroad|dubai|thailand|cambodia|myanmar|laos)/i,25],
+['Claims to be police, CBI or customs',/digital arrest|\bcbi\b|narcotics|customs officer|arrest warrant|money laundering case/i,30],
+['Fake KYC or account block threat',/\bkyc\b[^.\n]{0,30}(?:expire|update|pending)|account[^.\n]{0,20}(?:blocked|suspended)|sim[^.\n]{0,15}block/i,25],
+['Prize or lottery claim',/lottery|you have won|lucky draw|claim your prize/i,25],
+['Says you are already selected',/you (?:have been|are|were) (?:selected|shortlisted|hired)|congratulations[^.\n]{0,30}(?:selected|job|offer)/i,15],
+['High pay for simple work from home',/(?:work from home|wfh|home[- ]based|data entry|typing|part[- ]time)[^.\n]{0,80}(?:₹|rs\.?|inr)\s*\d[\d,]{3,}/i,15],
+['Asks you to buy equipment or training kit',/(?:buy|purchase|pay for)[^.\n]{0,30}(?:laptop|equipment|kit|software|training|id card|uniform)|training (?:fee|kit)|id card fee/i,30],
+['Asks for bank details or a cheque deposit',/(?:send|share)[^.\n]{0,25}(?:account number|bank (?:account )?details|debit card)|deposit[^.\n]{0,15}cheque|share[^.\n]{0,15}(?:bank|account|card)/i,25],
+['Recruiter uses a free email address',/[\w.\-]+@(?:gmail|yahoo|outlook|hotmail|rediffmail|proton(?:mail)?)\.(?:com|in|me)\b/i,20]];
+function extract(text){let t=text;const out=[],seen={};
+const add=(ty,v)=>{const k=ty+':'+v;if(!seen[k]){seen[k]=1;out.push({t:ty,v})}};
+const take=(re,fn)=>{t=t.replace(re,(...m)=>{fn(m);return ' '})};
+take(/\b(?:0x[a-fA-F0-9]{40}|T[A-Za-z1-9]{33}|bc1[a-z0-9]{20,60})\b/g,m=>add('wallet',m[0]));
+take(/\b[\w.+\-]+@[a-z0-9\-]+(?:\.[a-z0-9\-]+)*\.[a-z]{2,}\b/gi,m=>add('email',m[0].toLowerCase()));
+take(/\b[\w.\-]{2,}@[a-z]{2,}\b(?!\.[a-z])/gi,m=>add('upi',m[0].toLowerCase()));
+take(/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/g,m=>add('phone',m[0].replace(/\D/g,'').slice(-10)));
+take(/(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|in|xyz|top|app|apk|net|org|co|vip|online|site|link|club|shop|live))\b/gi,m=>{const d=m[1].toLowerCase();add(d.endsWith('.apk')?'apk':'domain',d)});
+take(/(?:t\.me\/|@)([a-z0-9_]{5,32})/gi,m=>add('tg','@'+m[1].toLowerCase()));
+return out}
+function analyze(text){const flags=[];let score=0;RULES.forEach(([n,re,w])=>{if(re.test(text)){flags.push(n);score+=w}});
+const arts=extract(text.replace(/\n(?:Company website|Company):.*$/gmi,''));if(arts.some(a=>a.t==='apk')){flags.push('Asks you to install an app file');score+=25}
+jobChecks(text).forEach(([n,w])=>{flags.push(n);score+=w});
+return{flags,score:Math.min(100,score),arts}}
+const verdict=s=>s>=60?['Likely scam','var(--red)']:s>=30?['Suspicious','var(--amb)']:['No known flags found','var(--ok)'];
+let R=[];try{R=JSON.parse(localStorage.getItem('sg-reports')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('sg-reports',JSON.stringify(R))}catch(e){}};
+function groups(){const p=R.map((_,i)=>i),f=x=>p[x]===x?x:(p[x]=f(p[x])),m={};
+R.forEach((r,i)=>r.arts.forEach(a=>{const k=a.t+':'+a.v;if(m[k]!==undefined)p[f(i)]=f(m[k]);else m[k]=i}));
+const g={};R.forEach((r,i)=>{(g[f(i)]=g[f(i)]||[]).push(i)});
+return Object.values(g).filter(x=>x.length>1).map(ix=>{const c={};ix.forEach(i=>new Set(R[i].arts.map(a=>a.t+':'+a.v)).forEach(k=>c[k]=(c[k]||0)+1));
+return{ix,shared:Object.keys(c).filter(k=>c[k]>1),max:Math.max(...ix.map(i=>R[i].score))}})}
+const lab=k=>{const [t,...v]=k.split(':');return LAB[t]+' '+v.join(':')};
+const chips=a=>a.map(x=>`<span class="chip">${esc(LAB[x.t])}: ${esc(x.v)}</span>`).join('')||'<span class="mut">None found</span>';
+function show(rep,gs){const [vl,vc]=verdict(rep.score),i=R.indexOf(rep),g=gs.find(g=>g.ix.includes(i));
+$('#out').className='';$('#out').innerHTML=`<span class="badge" style="background:${vc}">${vl}</span> <span class="mut">risk ${rep.score}/100</span>
+<p><b>Red flags</b></p>${rep.flags.length?'<ul>'+rep.flags.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'<p class="mut">None matched.</p>'}
+<p><b>Identifiers found</b></p><div>${chips(rep.arts)}</div>${jobType(rep.flags)?'<p>Looks like: <b>'+esc(jobType(rep.flags))+'</b></p>':''}${stepsHtml(rep.flags)}
+<p>${g?`Linked to <b>Campaign ${gs.indexOf(g)+1}</b> with ${g.ix.length} reports.`:'<span class="mut">Not linked to any other report yet.</span>'}</p>`}
+function board(gs){let y=0,body='';gs.forEach((g,n)=>{const ks=g.shared,rows=Math.max(g.ix.length,ks.length),top=y,ry={},ay={};
+g.ix.forEach((i,a)=>ry[i]=top+40+a*32);ks.forEach((k,a)=>ay[k]=top+40+a*32);
+body+=`<text class="cap" x="0" y="${top+14}">Campaign ${n+1}</text>`;
+g.ix.forEach(i=>new Set(R[i].arts.map(a=>a.t+':'+a.v)).forEach(k=>{if(ay[k])body+=`<line class="ln" x1="230" y1="${ry[i]}" x2="380" y2="${ay[k]}"/>`}));
+g.ix.forEach(i=>{body+=`<rect class="nd" x="0" y="${ry[i]-14}" width="230" height="28" rx="6"/><text x="8" y="${ry[i]+4}">${esc('#'+R[i].id+' '+R[i].text.slice(0,22))}…</text>`});
+ks.forEach(k=>{const s=lab(k);body+=`<rect class="nd na" x="380" y="${ay[k]-14}" width="250" height="28" rx="6"/><text x="388" y="${ay[k]+4}">${esc(s.length>30?s.slice(0,29)+'…':s)}</text>`});
+y=top+40+rows*32+14});
+$('#board').innerHTML=gs.length?`<svg viewBox="0 0 640 ${y}" role="img" aria-label="Reports linked to shared identifiers">${body}</svg>`:'<p class="mut">No linked reports yet. Scan two messages that share a UPI ID, phone number, domain or handle and they connect here.</p>'}
+function render(){const gs=groups();board(gs);$('#cnt').textContent=R.length+' report'+(R.length===1?'':'s')+' saved in this browser';
+$('#camps').innerHTML=gs.map((g,n)=>`<div class="camp"><b>Campaign ${n+1}</b> <span class="mut">${g.ix.length} reports, highest risk ${g.max}/100</span><div>${g.shared.map(k=>`<span class="chip">${esc(lab(k))}</span>`).join('')}</div>
+<div class="row"><button data-d="${n}">Draft alert for review</button></div><pre hidden id="d${n}"></pre></div>`).join('');return gs}
+$('#go').onclick=()=>{const t0=$('#in').value.trim();if(!t0){$('#out').innerHTML='Paste a message first, then choose Scan and save report.';return}const t=t0+jobExtra();
+const rep={id:(R.reduce((m,r)=>Math.max(m,r.id),0)||0)+1,text:t,...analyze(t)};R.push(rep);save();show(rep,render())};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{$('#in').value=SAMPLES[b.dataset.s]});
+$('#camps').onclick=e=>{const n=e.target.dataset.d;if(n===undefined)return;const g=groups()[n],p=$('#d'+n);
+p.hidden=!p.hidden;p.textContent=`REVIEW DRAFT (not sent)\nCampaign ${+n+1}: ${g.ix.length} reports share these identifiers:\n`+g.shared.map(k=>'- '+lab(k)).join('\n')+`\nHighest risk score: ${g.max}/100\nNext step: an analyst verifies the reports, then shares the identifiers with the bank fraud desk and cybercrime.gov.in (helpline 1930).`};
+let armed=0;$('#clr').onclick=function(){if(!armed){armed=1;this.textContent='Click again to confirm';setTimeout(()=>{armed=0;this.textContent='Clear reports'},3000);return}
+armed=0;this.textContent='Clear reports';R=[];save();render();$('#out').className='mut';$('#out').textContent='Reports cleared.'};
+const EV=['Screenshots of the full chat, dates visible','Profile links and handles of everyone who contacted you','Payment receipts and UTR numbers','Bank or UPI statement showing the transfers','Offer letter, website links and any app files you installed','Call logs, voice notes, SMS and emails'];
+$('#ev').innerHTML=EV.map((e,i)=>`<label><input type="checkbox" id="e${i}"> ${esc(e)}</label>`).join('');
+const sel=$('#f-rep');
+function fillReps(){const c=sel.value;sel.innerHTML='<option value="">None (write below)</option>'+R.map(r=>`<option value="${r.id}">#${r.id} ${esc(r.text.slice(0,40))}</option>`).join('');sel.value=c}
+sel.onfocus=fillReps;fillReps();
+const guess=fl=>{const h=n=>fl.includes(n);return h('Overseas job with upfront visa or travel')?'fake overseas job (trafficking risk)':h('Claims to be police, CBI or customs')?'digital arrest scam':h('Task-for-commission work')?'task scam':h('Guaranteed or fast returns')?'fake investment scheme':h('Asks you to pay first')?'advance-fee job scam':''};
+$('#mk').onclick=()=>{fillReps();const g=id=>$('#f-'+id).value.trim(),v=(id,d)=>g(id)||d,rep=R.find(r=>String(r.id)===sel.value);
+const ids=rep&&rep.arts.length?rep.arts.map(a=>LAB[a.t]+': '+a.v).join('\n'):'[add UPI IDs, account numbers, phone numbers, handles and links]';
+const type=rep?(jobType(rep.flags)||guess(rep.flags)):'',story=g('story')||(rep?'I received this message: "'+rep.text+'"':'[describe what happened, in order]');
+const nm=v('name','[your name]'),ct=v('contact','[phone or email]'),pl=v('place','[city, state]'),wh=v('when','[date and time]'),amt=v('amt','[amount]'),utr=v('utr','[transaction IDs]'),bk=v('bank','[your bank]'),pf=$('#f-plat').value;
+const have=EV.filter((e,i)=>$('#e'+i).checked),evs=have.length?have.map(e=>'- '+e).join('\n'):'- [tick what you have in the checklist]';
+const s2='Complaint of online '+(type||'job')+' fraud, ₹'+amt+' lost',s3='Urgent: fraudulent transfer reported, request to block beneficiary account';
+const B=[['1. Details for cybercrime.gov.in or helpline 1930',`Category: Online financial fraud (${type||'job or investment scam'})\nDate and time of first contact: ${wh}\nPlatform: ${pf}\nAmount lost: ₹${amt}\nPayment method and transaction IDs: ${utr}\nMy bank or UPI app: ${bk}\n\nFraudster identifiers:\n${ids}\n\nWhat happened:\n${story}\n\nEvidence ready to upload:\n${evs}`,null],
+['2. Email to the cyber crime police station',`To,\nThe Station House Officer\nCyber Crime Police Station, ${pl}\n\nSubject: ${s2}\n\nSir or Madam,\n\nI am reporting an online fraud. I request that an FIR be registered and that the beneficiary accounts be traced and frozen.\n\nComplainant: ${nm}, ${ct}\nNCRP acknowledgement number: [add after filing on cybercrime.gov.in]\nFirst contact: ${wh} on ${pf}\nAmount lost: ₹${amt}\nTransactions: ${utr}\n\nIdentifiers used by the accused:\n${ids}\n\nSummary:\n${story}\n\nEvidence available:\n${evs}\n\nPlease acknowledge this complaint and share the name of the investigating officer.\n\nYours faithfully,\n${nm}\n${ct}`,s2],
+['3. Email to your bank',`To,\nThe Nodal Officer or Grievance Officer\n${bk}\n\nSubject: ${s3}\n\nI was cheated by an online fraud and transferred money under false pretences. I request that you (1) log this as a fraud dispute, (2) place a hold on the beneficiary accounts that received the money, and (3) share the complaint reference and the expected timeline in writing.\n\nAccount holder: ${nm}, ${ct}\nTransaction details: ${utr}\nAmount: ₹${amt}\nFirst contact: ${wh} on ${pf}\nHelpline 1930 and NCRP reference: [add]\n\nBeneficiary details I have:\n${ids}\n\nRegards,\n${nm}`,s3],
+['4. Report to the platform',`Report: scam accounts used for job fraud\nPlatform: ${pf}\n\nAccounts and links:\n${ids}\n\nWhat they did: ${type||'offered a job, then asked for payment'}.\nPlease remove these accounts and keep their data for police requests.\nNCRP reference: [add]`,null]];
+$('#pack').innerHTML=B.map((b,i)=>`<div class="pk"><b>${esc(b[0])}</b><textarea readonly id="pk${i}">${esc(b[1])}</textarea><div class="row"><button data-c="${i}">Copy</button>${b[2]?`<a class="btn" href="mailto:?subject=${encodeURIComponent(b[2])}&body=${encodeURIComponent(b[1])}">Open in mail app</a>`:''}</div></div>`).join('')};
+$('#pack').onclick=e=>{const b=e.target,i=b.dataset.c;if(i===undefined)return;const ta=$('#pk'+i);(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{ta.select();b.textContent='Selected: copy it now'})};
+function jobExtra(){let s='';[['Company','j-co'],['Recruiter email','j-em'],['Company website','j-web']].forEach(([l,id])=>{const v=$('#'+id).value.trim();if(v)s+='\n'+l+': '+v});return s}
+function jobChecks(t){const em=(t.match(/Recruiter email:\s*(\S+)/i)||[])[1]||'',wb=(t.match(/Company website:\s*(\S+)/i)||[])[1]||'';
+const ed=(em.split('@')[1]||'').toLowerCase().replace(/[.,;]+$/,''),wd=wb.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
+return ed&&wd&&!(ed===wd||ed.endsWith('.'+wd)||wd.endsWith('.'+ed))?[['Recruiter email domain does not match the company website',25]]:[]}
+function jobType(fl){const h=n=>fl.includes(n);return h('Overseas job with upfront visa or travel')?'fake overseas job (trafficking risk)':h('Asks for bank details or a cheque deposit')?'fake recruiter (identity or cheque fraud)':h('Task-for-commission work')?'work-from-home task scam':(h('Asks you to buy equipment or training kit')||h('Asks you to pay first'))?'advance-fee job scam':(h('Recruiter uses a free email address')||h('Recruiter email domain does not match the company website'))?'fake recruiter or impersonated company':h('High pay for simple work from home')?'work-from-home job scam':''}
+function stepsHtml(fl){const S={'Asks you to pay first':'Do not pay. Real employers never charge for jobs, training, kits, visas or ID cards.','Asks you to buy equipment or training kit':'Never buy a kit, laptop or software for a job from the person who offered it.','Recruiter uses a free email address':'Find the company’s own website yourself, then confirm the offer with the HR contact listed there.','Recruiter email domain does not match the company website':'The email does not come from the company’s own domain. Confirm through the official site, not this message.','Moves you to Telegram or WhatsApp':'Ask for a video interview on the company’s official platform. Refuse chat-only hiring.','Overseas job with upfront visa or travel':'Check that the recruiter is registered under the Ministry of External Affairs eMigrate system before paying or travelling.','Asks for bank details or a cheque deposit':'Never share account numbers, cards or OTPs for a job.','Asks for OTP, PIN or ID documents':'Never send Aadhaar, PAN or passport copies before a verified offer and a signed contract.','Unrealistic daily pay':'Compare the pay with similar roles on trusted job sites. Easy money for simple work is the bait.','Says you are already selected':'Ask yourself whether you applied. Real employers do not select people who never applied.'};
+const l=fl.map(f=>S[f]).filter(Boolean);if(!l.length)return '';l.push('Search the company name with the word scam, and check how old its website and LinkedIn page are.');
+return '<p><b>What to do next</b></p><ul>'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+render();
+</script></body></html>

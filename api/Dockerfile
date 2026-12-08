@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+WORKDIR /srv
+COPY api/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY api api
+COPY parsing parsing
+COPY risk risk
+COPY verify verify
+COPY reporting reporting
+COPY alembic.ini .
+COPY storage storage
+USER 65532:65532
+CMD ["sh","-c","alembic upgrade head && exec uvicorn api.main:app --host 0.0.0.0 --port 8000 --no-access-log"]

@@ -1,0 +1,4 @@
+body { margin:0; background:#eff6f4; color:#153b39; font:1.1rem/1.6 system-ui,sans-serif }
+main { margin:12vh auto; max-width:32rem; padding:2rem; background:white; border-top:4px solid #197065 }
+h1 { font-size:clamp(2rem,7vw,3rem); line-height:1.1 }
+strong { color:#165651 } a { color:#0a5c56; font-weight:650 }

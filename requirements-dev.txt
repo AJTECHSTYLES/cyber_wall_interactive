@@ -1,0 +1,6 @@
+-r api/requirements.txt
+pytest
+httpx
+ruff
+mypy
+pip-audit

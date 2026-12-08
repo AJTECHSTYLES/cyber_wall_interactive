@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scam Shield | Check a message</title>
+<style>
+:root{--ink:#132a27;--muted:#4d6561;--green:#0e6b58;--green-dark:#094a3d;--cream:#eef5f0;--card:#ffffff;--line:#c9dbd3;--shadow-sm:0 6px 14px rgba(16,60,57,.08),0 2px 4px rgba(16,60,57,.05);--shadow-3d:0 18px 38px rgba(13,52,46,.14),0 6px 14px rgba(13,52,46,.08),inset 0 1px 0 rgba(255,255,255,.85);--shadow-pop:0 24px 48px rgba(13,52,46,.18),0 8px 18px rgba(13,52,46,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 10%,#dff0e7 0%,transparent 45%),radial-gradient(circle at 88% 85%,#d8ebe3 0%,transparent 48%),var(--cream);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:860px;margin:auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:linear-gradient(135deg,#10423b,#175d51);color:#fff;padding:14px 20px;border-radius:16px;box-shadow:var(--shadow-3d);font-weight:700;margin-bottom:22px}
+.hdr-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header a,.hdr-btn{color:#dff7ee;text-decoration:none;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);font:600 .92rem/1.2 inherit;cursor:pointer;box-shadow:none;transition:transform .18s ease,background .18s ease}
+header a:hover,.hdr-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px);box-shadow:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.lang-wrap{display:inline-flex;align-items:center;gap:8px;background:#fff;padding:6px 12px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:.92rem;font-weight:600}
+.conn-pill{display:inline-flex;align-items:center;gap:7px;background:#fff;padding:6px 12px;border-radius:999px;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:.85rem;font-weight:600;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+.dot.off{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.2)}
+select,input[type=text],input[type=url],input[type=email]{border:1px solid #9ab8ae;border-radius:10px;padding:7px 10px;font:inherit;background:#f8fcfa;color:var(--ink)}
+h1{font:700 clamp(2.1rem,5.5vw,3.4rem)/1.06 Georgia,serif;margin:.25em 0 .35em;letter-spacing:-.03em;text-shadow:0 2px 0 rgba(255,255,255,.8)}
+section,form{background:var(--card);padding:24px;border:1px solid var(--line);border-radius:20px;margin:18px 0;box-shadow:var(--shadow-3d);transition:transform .22s ease,box-shadow .22s ease}
+form:hover{transform:translateY(-2px);box-shadow:var(--shadow-pop)}
+textarea{width:100%;font:inherit;margin:10px 0;padding:14px;border-radius:14px;border:1.5px solid #a9c4ba;background:#fbfdfc;box-shadow:inset 0 2px 6px rgba(16,60,57,.06);transition:border-color .18s ease,box-shadow .18s ease}
+textarea:focus{outline:none;border-color:var(--green);box-shadow:inset 0 2px 6px rgba(16,60,57,.06),0 0 0 4px rgba(14,107,88,.15)}
+button.primary-btn,#submit,#print{border:0;border-radius:12px;background:linear-gradient(180deg,#15826c,var(--green));color:#fff;font:600 1rem/1.2 inherit;padding:12px 22px;cursor:pointer;box-shadow:0 6px 0 var(--green-dark),0 10px 20px rgba(14,107,88,.26);transition:transform .14s ease,box-shadow .14s ease}
+button.primary-btn:hover:not(:disabled),#submit:hover:not(:disabled),#print:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 0 var(--green-dark),0 14px 24px rgba(14,107,88,.32)}
+button.primary-btn:active:not(:disabled),#submit:active:not(:disabled),#print:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--green-dark),0 4px 10px rgba(14,107,88,.2)}
+button:disabled{opacity:.65;cursor:wait}
+.secondary-btn{border:1.5px solid #9ec2b7;border-radius:12px;background:linear-gradient(180deg,#fff,#f2f7f5);color:var(--green-dark);font:600 .95rem/1.2 inherit;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 #c1d5ce,0 6px 14px rgba(16,60,57,.08)}
+.secondary-btn:hover{transform:translateY(-1px)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f5faf7;padding:14px;border-radius:12px;border:1px solid var(--line)}
+strong{display:block;margin-top:14px;font-size:1.03rem}
+small{display:block;margin:8px 0 14px;color:var(--muted)}
+details{margin:14px 0;background:#f7fbf9;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow-sm)}
+summary{cursor:pointer;font-weight:600}
+#status{font-weight:600;color:var(--green-dark);min-height:1.4em;margin:8px 4px}
+.pop-card{animation:popIn .32s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes popIn{0%{opacity:0;transform:translateY(14px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.meter-box{background:linear-gradient(145deg,#f8fcfa,#edf6f2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0 18px;box-shadow:var(--shadow-sm)}
+.meter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.88rem;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.lvl-Low{background:#e3f5ec;color:#0e5f3d}.lvl-Moderate{background:#fff3d6;color:#8a5600}.lvl-High{background:#ffe5dc;color:#a63210}.lvl-Critical{background:#ffd7db;color:#990f24}
+.bar-track{height:12px;background:#dbe8e2;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.1)}
+.bar-fill{height:100%;width:0;border-radius:999px;transition:width .5s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#16a34a,#eab308,#ea580c,#dc2626)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{background:#e7f4ef;color:#114d40;border:1px solid #b9dcd0;padding:5px 11px;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 2px 5px rgba(16,60,57,.07)}
+.escalate-pop{background:linear-gradient(145deg,#fff5f5,#ffe8e5);border:2px solid #e58e88;border-radius:18px;padding:18px 20px;margin:16px 0;box-shadow:0 16px 32px rgba(166,40,30,.15),inset 0 1px 0 #fff;animation:popIn .3s ease}
+.escalate-pop h3{margin:0 0 6px;color:#8f1818;font-size:1.15rem}
+.escalate-pop p{margin:0 0 12px;color:#5d2121}
+.measure-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:9px}
+.measure-list li{display:flex;align-items:flex-start;gap:10px;background:#f7fbf9;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 3px 8px rgba(16,60,57,.05)}
+.measure-list input{margin-top:4px;accent-color:var(--green);transform:scale(1.15)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.cta-link{display:inline-flex;align-items:center;gap:6px;background:#edf6f2;color:var(--green-dark);border:1px solid #b8d5ca;padding:10px 16px;border-radius:12px;font-weight:600;text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .16s ease}
+.cta-link:hover{transform:translateY(-2px);background:#e1f1ea}
+/* 3D Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(12,34,31,.48);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal-backdrop[hidden]{display:none}
+.modal-card{width:100%;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 30px 70px rgba(10,36,33,.32),inset 0 1px 0 #fff;animation:popIn .24s ease}
+.modal-card label{display:block;font-weight:600;margin:12px 0 5px}
+.modal-card input[type=url],.modal-card input[type=email],.modal-card select{width:100%}
+.check-row{display:flex;align-items:center;gap:9px;margin:14px 0;font-weight:500}
+.check-row input{width:auto;accent-color:var(--green);transform:scale(1.15)}
+nav{margin-top:20px;text-align:center;color:var(--muted);font-size:.95rem}
+nav a{color:var(--green-dark);font-weight:600;text-decoration:none}
+@media print{body{background:white}header,h1,form,#findings,button,summary,#status,.topbar,.cta-row,nav,.escalate-pop,.modal-backdrop{display:none}main{max-width:none;padding:0}section{border:0;box-shadow:none}}
+</style>
+<main>
+<header>
+  <span>◈ Scam Shield</span>
+  <div class="hdr-actions">
+    <button type="button" class="hdr-btn" id="openConnBtn">⚙ Connection settings</button>
+    <a href="/case-desk.html" target="_blank" rel="noopener">Open case desk tab ↗</a>
+  </div>
+</header>
+<div class="topbar">
+  <span class="lang-wrap"><label for="language">Language / भाषा / ഭാഷ</label> <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ml">മലയാളം</option></select></span>
+  <span class="conn-pill"><span id="connDot" class="dot"></span><span id="connLabel">Local scanner ready</span></span>
+</div>
+<h1>Check a message</h1>
+<form id="form">
+  <label for="message">Paste the offer, payment request or suspicious link</label>
+  <textarea id="message" maxlength="8000" rows="5" required placeholder="Paste the suspicious SMS, WhatsApp/Telegram message, job offer, or payment request here..."></textarea>
+  <small>Remove personal details first. Scanning does not save your message or open its links.</small>
+  <button id="submit">Scan message</button>
+</form>
+<p id="status" role="status"></p>
+<section id="result" class="pop-card" hidden>
+  <div id="findings">
+    <div class="meter-box">
+      <div class="meter-head">
+        <h2 id="verdict" style="margin:0"></h2>
+        <span id="potentialBadge" class="badge lvl-Low">Low potential</span>
+      </div>
+      <div class="bar-track"><div id="potentialBar" class="bar-fill"></div></div>
+      <p id="potentialSummary" style="margin:10px 0 4px;font-weight:500"></p>
+      <p id="confidence" style="margin:0;color:var(--muted);font-size:.92rem"></p>
+      <div id="impacts" class="chips"></div>
+    </div>
+    <div id="escalateBox" class="escalate-pop" hidden>
+      <h3>⚠ Serious / Money Issue Detected — Case Reporting Recommended</h3>
+      <p id="escalateReason"></p>
+      <div class="cta-row" style="margin:0">
+        <button type="button" class="primary-btn" id="startCaseBtn">Start Case Taking Session (New Tab) ↗</button>
+      </div>
+    </div>
+    <p id="verification"></p>
+    <strong>Warning signs</strong>
+    <ul id="flags"></ul>
+    <strong>What to check next</strong>
+    <ul id="checks"></ul>
+    <strong>Necessary protective measures</strong>
+    <ul id="measures" class="measure-list"></ul>
+    <details><summary>Identifiers in the message</summary><pre id="ids"></pre></details>
+  </div>
+  <div class="cta-row">
+    <a class="cta-link" id="openCaseLink" href="/case-desk.html" target="_blank" rel="noopener">Open Case Desk with this scan ↗</a>
+  </div>
+  <details id="pack"><summary>Prepare an incident report</summary><pre id="draft"></pre><button type="button" id="print">Print or save PDF</button></details>
+</section>
+</main>
+
+<div id="connModal" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="connTitle">
+    <h2 id="connTitle" style="margin:0 0 8px">Connection &amp; Reporting Settings</h2>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:.93rem">Configure how Scam Shield connects to the scanner and where serious cases are routed.</p>
+    <label for="cfgEndpoint">Scanner API Endpoint (leave default for local server)</label>
+    <input type="url" id="cfgEndpoint" placeholder="http://127.0.0.1:8765">
+    <label for="cfgRecipient">Default Reporting Destination</label>
+    <select id="cfgRecipient">
+      <option value="">Auto-select by scam type (Recommended)</option>
+      <option>Cybercrime police</option>
+      <option>Bank fraud team</option>
+      <option>Platform support</option>
+      <option>Campus reporting team</option>
+      <option>Other recipient</option>
+    </select>
+    <label for="cfgEmail">Saved Official Reporting Email (optional)</label>
+    <input type="email" id="cfgEmail" placeholder="e.g. fraud-desk@yourbank.example">
+    <label class="check-row"><input type="checkbox" id="cfgAutoTab">Auto-open Case Taking Session tab on serious/money scams</label>
+    <p id="connTestMsg" style="font-weight:600;color:var(--green-dark);min-height:1.3em;margin:6px 0"></p>
+    <div class="cta-row" style="margin:12px 0 0">
+      <button type="button" class="primary-btn" id="saveConnBtn">Save settings</button>
+      <button type="button" class="secondary-btn" id="testConnBtn">Test connection</button>
+      <button type="button" class="secondary-btn" id="closeConnBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const el=id=>document.getElementById(id);
+const CFG_KEY='scamShieldSettings', CASE_KEY='scamShieldPendingCase';
+let lastScanResult=null;
+
+function getCfg(){try{return JSON.parse(localStorage.getItem(CFG_KEY)||'{}')}catch(_){return {}}}
+function saveCfg(c){localStorage.setItem(CFG_KEY,JSON.stringify(c))}
+function apiBase(){const b=(getCfg().endpoint||'').trim().replace(/\/+$/,'');return b||''}
+function updateConnPill(ok,msg){
+  el('connDot').className='dot'+(ok?'':' off');
+  el('connLabel').textContent=msg;
+}
+
+el('openConnBtn').onclick=()=>{
+  const c=getCfg();
+  el('cfgEndpoint').value=c.endpoint||'';
+  el('cfgRecipient').value=c.defaultRecipient||'';
+  el('cfgEmail').value=c.defaultEmail||'';
+  el('cfgAutoTab').checked=!!c.autoOpenCaseTab;
+  el('connTestMsg').textContent='';
+  el('connModal').hidden=false;
+};
+el('closeConnBtn').onclick=()=>el('connModal').hidden=true;
+el('saveConnBtn').onclick=()=>{
+  saveCfg({
+    endpoint:el('cfgEndpoint').value.trim(),
+    defaultRecipient:el('cfgRecipient').value,
+    defaultEmail:el('cfgEmail').value.trim(),
+    autoOpenCaseTab:el('cfgAutoTab').checked
+  });
+  updateConnPill(true,el('cfgEndpoint').value.trim()?'Custom endpoint saved':'Local scanner ready');
+  el('connModal').hidden=true;
+};
+el('testConnBtn').onclick=async()=>{
+  const base=el('cfgEndpoint').value.trim().replace(/\/+$/,'');
+  el('connTestMsg').textContent='Testing connection…';
+  try{
+    const res=await fetch((base||'')+'/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'connection health test'})});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    el('connTestMsg').textContent='Connected successfully ('+(base||'local server')+').';
+    updateConnPill(true,'Connected');
+  }catch(err){
+    el('connTestMsg').textContent='Connection failed: '+err.message;
+    updateConnPill(false,'Offline / Unreachable');
+  }
+};
+
+function launchCaseSession(){
+  if(!lastScanResult)return;
+  localStorage.setItem(CASE_KEY,JSON.stringify({
+    message:el('message').value,
+    scan:lastScanResult,
+    createdAt:new Date().toISOString()
+  }));
+  window.open('/case-desk.html?session=1','_blank','noopener');
+}
+el('startCaseBtn').onclick=launchCaseSession;
+el('openCaseLink').onclick=e=>{
+  if(lastScanResult){e.preventDefault();launchCaseSession();}
+};
+
+function list(id,items){el(id).replaceChildren(...items.map(item=>{const li=document.createElement('li');li.textContent=item;return li}))}
+function renderMeasures(items){
+  el('measures').replaceChildren(...items.map(text=>{
+    const li=document.createElement('li');
+    const cb=document.createElement('input');cb.type='checkbox';
+    const span=document.createElement('span');span.textContent=text;
+    li.append(cb,span);return li;
+  }));
+}
+el('form').onsubmit=async event=>{
+  event.preventDefault();el('result').hidden=true;el('submit').disabled=true;el('status').textContent=localized(15);
+  try{
+    const response=await fetch(apiBase()+'/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:el('message').value})});
+    const r=await response.json();
+    if(!response.ok)throw Error(r.detail||'Scan failed. Try again.');
+    lastScanResult=r;
+    el('verdict').textContent=localVerdict(r.verdict);
+    const pot=r.potential||{level:'Low',score:15,summary:'',impacts:[]};
+    el('potentialBadge').className='badge lvl-'+pot.level;
+    el('potentialBadge').textContent=pot.level+' potential · '+pot.score+'/100';
+    el('potentialBar').style.width=Math.max(8,pot.score)+'%';
+    el('potentialSummary').textContent=pot.summary||'';
+    el('confidence').textContent='Evidence confidence: '+r.confidence;
+    el('impacts').replaceChildren(...(pot.impacts||[]).map(t=>{const s=document.createElement('span');s.className='chip';s.textContent=t;return s}));
+    if(r.report_recommended){
+      el('escalateReason').textContent=r.escalation_reason||'Serious scam detected. Open a Case Taking Session to report and protect your accounts.';
+      el('escalateBox').hidden=false;
+    }else{
+      el('escalateBox').hidden=true;
+    }
+    el('verification').textContent=[r.verification?.status,...(r.verification?.matches||[]).map(m=>m.source+' — '+m.observation)].filter(Boolean).join(' ');
+    list('flags',r.flags.length?r.flags:[localized(13)]);
+    list('checks',r.next_checks);
+    renderMeasures(r.measures||r.next_checks||[]);
+    el('ids').textContent=Object.entries(r.identifiers).map(([k,v])=>k+': '+v.join(', ')).join('\n')||'None identified.';
+    el('draft').textContent=r.incident_pack;
+    el('pack').open=false;
+    el('result').hidden=false;
+    el('status').textContent=localized(14);
+    updateConnPill(true,apiBase()?'Connected (Custom)':'Local scanner ready');
+    if(r.report_recommended && getCfg().autoOpenCaseTab){launchCaseSession();}
+  }catch(e){el('status').textContent=e.message;updateConnPill(false,'Connection error')}finally{el('submit').disabled=false}
+};
+el('print').onclick=()=>window.print();
+</script><script src="/language.js"></script></html>

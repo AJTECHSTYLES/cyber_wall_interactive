@@ -1,0 +1,45 @@
+name: Foundation checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && mypy api storage && python -m pytest
+      - run: pip-audit -r api/requirements.txt
+      - name: Build and exercise services
+        shell: bash
+        run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          docker compose up --build -d
+          ready() { curl -fsS --retry 20 --retry-all-errors --retry-delay 1 localhost:8000/ready; }
+          ready
+          docker compose exec -T api alembic upgrade head
+          docker compose exec -T postgres psql -U shield -d shield -Atc "SELECT extname FROM pg_extension WHERE extname='vector'" | grep -Fx vector
+          curl -fsS --retry 12 --retry-all-errors localhost:3000 | grep -F 'The API can reach'
+          for dep in redis postgres; do
+            docker compose stop "$dep"
+            test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/ready)" = 503
+            curl -fsS localhost:8000/health
+            curl -fsS localhost:3000 | grep -F 'Unavailable'
+            docker compose start "$dep"
+            ready
+          done
+          docker tag "$(docker compose images -q api)" shield-api:ci
+          docker tag "$(docker compose images -q web)" shield-web:ci
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: shield-api:ci
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: shield-web:ci
+          severity: HIGH,CRITICAL
+          exit-code: '1'
