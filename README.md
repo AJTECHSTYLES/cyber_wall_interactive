@@ -1,7 +1,7 @@
 # Second Thoughts — The Evening Shift (Stall 09)
 
 [![Live on GitHub Pages](https://img.shields.io/badge/Live%20Simulation-GitHub%20Pages-222222?style=for-the-badge&logo=githubpages)](https://ajtechstyles.github.io/cyber_wall_interactive/)
-[![Scam Shield App](https://img.shields.io/badge/Scam%20Shield%20Scanner-Vercel-0e6b58?style=for-the-badge&logo=vercel)](https://cyber-wall-interactive.vercel.app)
+[![Scam Shield App](https://img.shields.io/badge/Scam%20Shield%20Scanner-Vercel-0e6b58?style=for-the-badge&logo=vercel)](cyberwallinteractive.vercel.app)
 [![Demo Branch](https://img.shields.io/badge/Branch-CYBER--WALL--PROJECT--DEMO-145850?style=for-the-badge&logo=github)](https://github.com/AJTECHSTYLES/cyber_wall_interactive/tree/CYBER-WALL-PROJECT-DEMO)
 
 An interactive, browser-based cyber-fraud awareness simulation that lets players experience how common online scams unfold, rewind to investigate red flags, and practice safe real-world reporting—using fictional demo balances.
