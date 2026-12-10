@@ -36,9 +36,9 @@ def suggest_registries(
     )
     if is_invest:
         add(
-            "SEBI Registered Intermediaries",
-            "Check if the investment advisor, broker, or trading platform is registered with SEBI.",
-            "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=13",
+            "SEBI Investor Support & Registered Intermediaries",
+            "Check if the investment advisor, broker, or trading app is registered with SEBI.",
+            "https://investor.sebi.gov.in/",
         )
 
     is_bank_loan = any(f in flags for f in ("Fake loan or credit card offer", "Credential request")) or any(
@@ -70,6 +70,11 @@ def suggest_registries(
             "I4C National Cybercrime Portal (Suspect Search)",
             "Check reported suspect phone numbers, UPI IDs, websites, or file a complaint (Helpline: 1930).",
             "https://cybercrime.gov.in/Webform/cyber_suspect.aspx",
+        )
+        add(
+            "CERT-In Incident Reporting",
+            "Report phishing emails, malicious attachments, or cybersecurity incidents to CERT-In.",
+            "https://www.cert-in.org.in/",
         )
 
     return checks

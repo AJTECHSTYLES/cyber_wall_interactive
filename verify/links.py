@@ -11,6 +11,8 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from verify.advisories import lookup_email_advisory
+
 RESERVED_TEST_DOMAINS = {"example.org", "example.com", "example.net", "localhost"}
 
 KNOWN_JOB_PLATFORMS = {
@@ -312,6 +314,17 @@ def inspect_links(ids: dict[str, list[str]]) -> list[dict]:
         })
 
     for email in ids.get("email", []):
+        advisory = lookup_email_advisory(email)
+        if advisory:
+            findings.append({
+                "target": email,
+                "host": email.rpartition("@")[2].lower(),
+                "status": advisory["status"],
+                "risk": advisory["risk"],
+                "reasons": [advisory["reason"]],
+                "proof": advisory["proof"],
+            })
+            continue
         dom = email.rpartition("@")[2].lower()
         if not dom:
             continue

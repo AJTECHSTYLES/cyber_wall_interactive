@@ -258,7 +258,7 @@ function renderAssessment(r){
   $('potBadge').className='badge lvl-'+pot.level;
   $('potBadge').textContent=pot.level+' potential · '+pot.score+'/100';
   $('potBar').style.width=Math.max(8,pot.score)+'%';
-  $('potSummary').textContent=pot.summary||'';
+  $('potSummary').textContent=(pot.summary||'')+(r.ai_assessment?(' (AI model: '+Math.round(r.ai_assessment.probability*100)+'% scam likelihood)'):'');
   if(r.financial_risk||r.report_recommended){
     $('moneyAlert').textContent='⚠ '+(r.escalation_reason||'Serious scam / financial risk detected. Complete the measures below and submit this report.');
     $('moneyAlert').hidden=false;

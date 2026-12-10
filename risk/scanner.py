@@ -1,5 +1,6 @@
 import re
 
+from ml.classifier import predict_scam
 from parsing.message import clean, identifiers
 from risk.patterns import COMPILED_RULES, RULE_META
 from verify.links import inspect_links
@@ -105,6 +106,22 @@ def scan(message: str) -> dict:
     ids = identifiers(text)
     link_analysis = inspect_links(ids)
     authority_checks = suggest_registries(text, flags, ids, link_analysis)
+    ai = predict_scam(text)
+    # Respect negation advice (e.g. "Never share your OTP") and short 1-token lookups
+    is_negated_advice = bool(
+        not flags and re.search(r"\b(?:never|do not|don't|must not|avoid|beware of)\b", text, re.I)
+    )
+    if is_negated_advice:
+        ai = {"probability": min(ai["probability"], 0.15), "label": "safe", "top_signals": []}
+    elif not flags and len(text.split()) >= 5 and ai["probability"] >= 0.72:
+        flags.append("AI scam pattern")
+        sig = ", ".join(ai["top_signals"][:4]) or "high-risk wording"
+        checks.append("Verify the sender independently before paying, clicking links, or sharing details.")
+        proof_details.append({
+            "scam_type": "AI scam pattern",
+            "matched_text": sig,
+            "proof": f"Built-in AI classifier scored {int(ai['probability'] * 100)}% scam likelihood based on signals: {sig}.",
+        })
     email = re.search(r"Recruiter email:\s*([^\s]+)", message, re.I)
     website = re.search(r"Company website:\s*([^\s]+)", message, re.I)
     if email and website:
@@ -115,7 +132,17 @@ def scan(message: str) -> dict:
     verdict = "Warning signs found" if flags else "No known flags found"
     if not flags and (len(text.split()) < 6 or ids):
         verdict = "Unsure"
-    potential, measures, suggested_category = _assess_potential(flags, ids, text)
+    potential, measures, suggested_category = _assess_potential(
+        [f for f in flags if f in RULE_META], ids, text
+    )
+    if "AI scam pattern" in flags and potential["score"] < 55:
+        ai_score = max(45, int(ai["probability"] * 70))
+        potential["score"] = max(potential["score"], ai_score)
+        potential["level"] = "High" if potential["score"] >= 52 else "Moderate"
+        potential["summary"] = (
+            f"{potential['level']} scam potential ({potential['score']}/100): "
+            f"flagged by built-in AI classifier ({int(ai['probability'] * 100)}% likelihood)."
+        )
     if any(item["risk"] == "High" for item in link_analysis) and potential["score"] < 55:
         potential["score"] = min(98, potential["score"] + 25)
         if potential["score"] >= 52:
@@ -155,6 +182,8 @@ def scan(message: str) -> dict:
     else:
         escalation_reason = ""
 
+    top_flag = max((f for f in flags if f in RULE_META), key=lambda f: RULE_META[f]["weight"], default=None)
+    # keep existing return fields plus ai_assessment
     return {
         "verdict": verdict,
         "confidence": "Moderate" if flags else "Limited",
@@ -163,6 +192,7 @@ def scan(message: str) -> dict:
         "identifiers": ids,
         "link_analysis": link_analysis,
         "authority_checks": authority_checks,
+        "ai_assessment": ai,
         "next_checks": checks
         or ["Check the sender through an official channel you find independently."],
         "potential": potential,

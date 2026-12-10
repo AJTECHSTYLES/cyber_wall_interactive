@@ -244,7 +244,8 @@ el('form').onsubmit=async event=>{
     el('potentialBadge').textContent=pot.level+' potential · '+pot.score+'/100';
     el('potentialBar').style.width=Math.max(8,pot.score)+'%';
     el('potentialSummary').textContent=pot.summary||'';
-    el('confidence').textContent='Evidence confidence: '+r.confidence;
+    const aiTxt=r.ai_assessment?(' · AI model: '+Math.round(r.ai_assessment.probability*100)+'% scam likelihood'):'';
+    el('confidence').textContent='Evidence confidence: '+r.confidence+aiTxt;
     el('impacts').replaceChildren(...(pot.impacts||[]).map(t=>{const s=document.createElement('span');s.className='chip';s.textContent=t;return s}));
     if(r.report_recommended){
       el('escalateReason').textContent=r.escalation_reason||'Serious scam detected. Open a Case Taking Session to report and protect your accounts.';

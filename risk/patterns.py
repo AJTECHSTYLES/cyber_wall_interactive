@@ -302,7 +302,8 @@ RAW_RULES = [
         "Investment promise",
         rf"{_GUARANTEE_MODS}.{{0,35}}{_INVEST_NOUNS}|"
         rf"(?:double|triple|multiply).{{0,20}}(?:your )?(?:money|cash|crypto|investment)|"
-        rf"(?:join|vip|premium|signal|ai).{{0,30}}(?:trading|crypto|forex|binary).{{0,30}}(?:group|channel|profit)",
+        rf"(?:join|vip|premium|signal|ai|whatsapp|youtube|telegram).{{0,45}}(?:stock.?trading|trading|crypto|forex|binary|investment).{{0,35}}(?:group|channel|profit|app|platform|adviser|advisor)|"
+        rf"(?:fake|deceptive|fraudulent).{{0,25}}(?:trading|investment).{{0,25}}(?:app|platform)",
         "Check the investment platform and its regulatory registration independently.",
     ),
     (
