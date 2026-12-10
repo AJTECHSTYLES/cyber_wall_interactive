@@ -22,7 +22,7 @@ recent: deque[float] = deque()
 class Handler(BaseHTTPRequestHandler):
     def setup(self):
         super().setup()
-        self.connection.settimeout(4)
+        self.connection.settimeout(12)
 
     def log_message(self, *_):
         pass
@@ -52,11 +52,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.allowed():
-            if self.path in ("/analyst","/report","/casework.css","/language.js","/case-desk.html"):
-                filename={"/case-desk.html":"case-desk.html","/analyst":"analyst.html","/report":"submit.html","/casework.css":"casework.css","/language.js":"language.js"}[self.path]
+            path = self.path.split("?", 1)[0]
+            if path in ("/analyst","/report","/casework.css","/language.js","/case-desk.html","/case-desk"):
+                filename={"/case-desk.html":"case-desk.html","/case-desk":"case-desk.html","/analyst":"analyst.html","/report":"submit.html","/casework.css":"casework.css","/language.js":"language.js"}[path]
                 content=(Path(__file__).parent / "web/public" / filename).read_bytes()
                 self.reply(200,content,{".css":"text/css",".js":"application/javascript",".html":"text/html"}[Path(filename).suffix])
-            elif self.path in ("/", "/scanner.html"):
+            elif path in ("/", "/scanner.html"):
                 self.reply(200, PAGE.replace(b"</main>", (Path(__file__).parent/"web/local-tools.html").read_bytes()+b"</main>").replace(b"</main>",b'<nav><a href="/report">Contribute a report</a> &middot; <a href="/analyst">Analyst review</a></nav></main>'), "text/html")
             else:
                 self.reply(404, b'{}')

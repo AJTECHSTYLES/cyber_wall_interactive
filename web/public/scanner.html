@@ -47,6 +47,11 @@ summary{cursor:pointer;font-weight:600}
 .measure-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:9px}
 .measure-list li{display:flex;align-items:flex-start;gap:10px;background:#f7fbf9;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 3px 8px rgba(16,60,57,.05)}
 .measure-list input{margin-top:4px;accent-color:var(--green);transform:scale(1.15)}
+.link-cards{display:grid;gap:10px;margin:10px 0 14px}
+.link-card{background:#f7fbf9;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.link-card-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.link-host{font-family:monospace;font-size:.9rem;font-weight:700;word-break:break-all;color:var(--green-dark)}
+.lvl-Verify{background:#e0f2fe;color:#075985}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
 .cta-link{display:inline-flex;align-items:center;gap:6px;background:#edf6f2;color:var(--green-dark);border:1px solid #b8d5ca;padding:10px 16px;border-radius:12px;font-weight:600;text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .16s ease}
 .cta-link:hover{transform:translateY(-2px);background:#e1f1ea}
@@ -108,6 +113,18 @@ nav a{color:var(--green-dark);font-weight:600;text-decoration:none}
     <ul id="checks"></ul>
     <strong>Necessary protective measures</strong>
     <ul id="measures" class="measure-list"></ul>
+    <div id="proofBox" hidden>
+      <h3 style="margin:14px 0 6px;font-size:1.03rem">Scam proof &amp; evidence breakdown</h3>
+      <div id="proofCards" class="link-cards"></div>
+    </div>
+    <div id="linkBox" hidden>
+      <h3 style="margin:14px 0 6px;font-size:1.03rem">Link &amp; domain verification</h3>
+      <div id="linkCards" class="link-cards"></div>
+    </div>
+    <div id="authBox" hidden>
+      <h3 style="margin:14px 0 6px;font-size:1.03rem">Official registry &amp; authority checks</h3>
+      <div id="authCards" class="link-cards"></div>
+    </div>
     <details><summary>Identifiers in the message</summary><pre id="ids"></pre></details>
   </div>
   <div class="cta-row">
@@ -239,6 +256,46 @@ el('form').onsubmit=async event=>{
     list('flags',r.flags.length?r.flags:[localized(13)]);
     list('checks',r.next_checks);
     renderMeasures(r.measures||r.next_checks||[]);
+    const proofs=r.proof_details||[];
+    if(proofs.length){
+      el('proofCards').replaceChildren(...proofs.map(p=>{
+        const card=document.createElement('div');card.className='link-card';
+        const head=document.createElement('div');head.className='link-card-head';
+        const title=document.createElement('span');title.className='link-host';title.textContent=p.scam_type;
+        const quote=document.createElement('span');quote.className='chip';quote.textContent='"'+p.matched_text+'"';
+        head.append(title,quote);
+        const body=document.createElement('div');body.style.fontSize='.92rem';body.textContent=p.proof;
+        card.append(head,body);return card;
+      }));
+      el('proofBox').hidden=false;
+    }else{el('proofBox').hidden=true}
+    const links=r.link_analysis||[];
+    if(links.length){
+      el('linkCards').replaceChildren(...links.map(item=>{
+        const card=document.createElement('div');card.className='link-card';
+        const head=document.createElement('div');head.className='link-card-head';
+        const target=document.createElement('span');target.className='link-host';target.textContent=item.target;
+        const badge=document.createElement('span');badge.className='badge lvl-'+(item.risk||'Low');badge.textContent=item.status;
+        head.append(target,badge);
+        const body=document.createElement('div');body.style.fontSize='.92rem';body.textContent=(item.reasons||[]).join(' ')+' '+item.proof;
+        card.append(head,body);return card;
+      }));
+      el('linkBox').hidden=false;
+    }else{el('linkBox').hidden=true}
+    const auths=r.authority_checks||[];
+    if(auths.length){
+      el('authCards').replaceChildren(...auths.map(a=>{
+        const card=document.createElement('div');card.className='link-card';
+        const head=document.createElement('div');head.className='link-card-head';
+        const title=document.createElement('span');title.className='link-host';title.textContent=a.authority;
+        const link=document.createElement('a');link.className='cta-link';link.style.padding='5px 11px';link.style.fontSize='.85rem';
+        link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Verify on Portal ↗';
+        head.append(title,link);
+        const body=document.createElement('div');body.style.fontSize='.92rem';body.textContent=a.purpose;
+        card.append(head,body);return card;
+      }));
+      el('authBox').hidden=false;
+    }else{el('authBox').hidden=true}
     el('ids').textContent=Object.entries(r.identifiers).map(([k,v])=>k+': '+v.join(', ')).join('\n')||'None identified.';
     el('draft').textContent=r.incident_pack;
     el('pack').open=false;

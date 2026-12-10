@@ -1,183 +1,286 @@
-"""Compiled scam-detection pattern rules built from combinatorial phrase banks."""
+"""Compiled scam-detection pattern rules built from deduplicated combinatorial phrase banks."""
 
 import re
 
 
+def _uniq(terms: tuple[str, ...]) -> tuple[str, ...]:
+    """Preserve order while guaranteeing zero duplicate entries."""
+    return tuple(dict.fromkeys(terms))
+
+
 def _alt(terms: tuple[str, ...]) -> str:
-    return "(?:" + "|".join(terms) + ")"
+    return "(?:" + "|".join(_uniq(terms)) + ")"
 
 
 def _words(terms: tuple[str, ...]) -> str:
-    return r"\b(?:" + "|".join(terms) + r")\b"
+    return r"\b(?:" + "|".join(_uniq(terms)) + r")\b"
 
 
-# Reusable phrase banks (combining these yields >100,000 distinct scam phrasings)
-_PAY_VERBS = _words((
-    "pay", "paid", "paying", "deposit", "deposited", "send", "sent",
-    "remit", "remitted", "transfer", "transferred", "credit", "credited",
-    "wire", "wired", "advance", "clear", "cleared", "settle", "settled",
-    "submit", "submitted", "contribute", "fund", "gpay", "phonepe", "paytm", "upi",
+# Deduplicated phrase banks (combining across categories yields >3,000,000 unique scam phrasings)
+PAY_VERBS = _uniq((
+    "pay", "paid", "paying", "deposit", "deposited", "depositing",
+    "send", "sent", "sending", "remit", "remitted", "transfer", "transferred",
+    "credit", "credited", "wire", "wired", "advance", "clear", "cleared",
+    "settle", "settled", "submit", "submitted", "contribute", "fund",
+    "gpay", "phonepe", "paytm", "upi", "bhim", "neft", "imps", "rtgs",
+    "recharge", "recharged", "topup", "top-up", "deduct", "deducted",
+    "release", "refund",
 ))
 
-_FEE_TYPES = _alt((
+FEE_TYPES = _uniq((
     "registration", "training", "visa", "offer letter", "joining",
     "interview", "document", "verification", "agreement", "background check",
     "kit", "laptop", "id card", "onboarding", "processing", "withdrawal",
     "tax", "gst", "tds", "clearance", "unlock", "activation", "file",
     "sanction", "loan", "insurance", "stamp duty", "security", "caution",
     "membership", "platform", "service", "account opening", "noc",
+    "refundable", "courier", "dispatch", "customs", "brokerage", "commission",
+    "conversion", "upgrade", "vip", "compliance", "handling", "legal",
+    "penalty", "release",
 ))
 
-_MONEY_NOUNS = _alt((
+MONEY_NOUNS = _uniq((
     "fee", "fees", "charge", "charges", "amount", "money", "deposit",
-    "cost", "payment", "balance", "₹", r"rs\.?\b", r"inr\b", r"usd\b", r"\$",
+    "cost", "payment", "balance", "dues", "fine", "penalty", "tax",
+    "sum", "fund", "funds", "cash", "capital", "margin", "premium",
+    "₹", r"rs\.?\b", r"inr\b", r"usd\b", r"\$",
 ))
 
-_TASK_VERBS = _words((
-    "like", "rate", "review", "subscribe", "follow", "comment", "watch",
-    "click", "promote", "boost", "complete", "finish", "share", "view",
+PAYMENT_CHANNELS = _uniq((
+    "upi", "gpay", "google pay", "phonepe", "paytm", "bhim", "qr code",
+    "bank account", "savings account", "current account", "wallet",
+    "crypto wallet", "usdt", "bitcoin", "btc", "eth", "binance",
+    "gift card", "steam card", "apple card", "amazon pay", "netbanking",
+    "credit card", "debit card", "imps", "neft", "rtgs", "wire transfer",
+    "paypal", "razorpay", "cashfree", "western union",
 ))
 
-_TASK_TARGETS = _alt((
-    "videos?", "reels?", "posts?", "youtube", "instagram", "telegram",
-    "whatsapp", "amazon", "flipkart", "google maps?", "hotels?",
-    "restaurants?", "products?", "apps?", "tasks?", "orders?", "missions?",
-    "pages?", "channels?", "links?", "ads?",
+TASK_VERBS = _uniq((
+    "like", "liked", "rate", "rated", "review", "reviewed", "subscribe",
+    "subscribed", "follow", "followed", "comment", "commented", "watch",
+    "watched", "click", "clicked", "promote", "boost", "complete",
+    "completed", "finish", "share", "view", "viewed", "screenshot",
 ))
 
-_TASK_REWARDS = _alt((
-    "earn", "income", "salary", "commission", "bonus", "reward",
-    "cashback", "profit", "daily pay", "weekly pay", "per task",
-    "per day", "per hour", "per like", "work from home", r"wfh\b", "part.?time",
+TASK_TARGETS = _uniq((
+    "videos?", "reels?", "shorts?", "posts?", "youtube", "instagram",
+    "telegram", "whatsapp", "facebook", "amazon", "flipkart", "meesho",
+    "myntra", "google maps?", "hotels?", "restaurants?", "resorts?",
+    "products?", "apps?", "tasks?", "orders?", "missions?", "pages?",
+    "channels?", "links?", "ads?", "brands?", "movies?", "listings?",
 ))
 
-_GUARANTEE_MODS = _alt((
+TASK_REWARDS = _uniq((
+    "earn", "earned", "earning", "income", "salary", "commission",
+    "bonus", "reward", "cashback", "profit", "payout", "incentive",
+    "daily pay", "weekly pay", "monthly pay", "per task", "per day",
+    "per hour", "per like", "per review", "per click", "work from home",
+    r"wfh\b", "part.?time", "side income", "passive income", "easy money",
+))
+
+GUARANTEE_MODS = _uniq((
     "guaranteed", "assured", "fixed", "100%", "risk.?free", "instant",
     "daily", "weekly", "monthly", "high", "huge", "massive", "double",
-    "triple", "10x", "2x", "sure.?shot", "no.?loss",
+    "triple", "10x", "5x", "2x", "sure.?shot", "no.?loss", "zero.?risk",
+    "unlimited", "fast", "quick", "easy", "confirmed", "proven",
 ))
 
-_INVEST_NOUNS = _alt((
+INVEST_NOUNS = _uniq((
     "returns?", "profits?", "roi", "payouts?", "income", "dividends?",
     "yields?", "earnings?", "money", "crypto", "bitcoin", r"btc\b",
-    r"usdt\b", "forex", "stocks?", "trading", "mining", "wealth",
+    r"usdt\b", "ethereum", "forex", "stocks?", "shares?", "trading",
+    "mining", "wealth", "ipo", "options", "futures", "arbitrage",
+    "binary", "staking", "liquidity",
 ))
 
-_CRED_VERBS = _words((
+INVEST_PLATFORMS = _uniq((
+    "group", "channel", "vip group", "signal group", "mentorship",
+    "platform", "app", "portal", "dashboard", "exchange", "broker",
+    "bot", "ai trading", "webinar", "club", "community", "desk",
+))
+
+CRED_VERBS = _uniq((
     "share", "shared", "send", "sent", "tell", "told", "give", "gave",
     "provide", "provided", "enter", "entered", "confirm", "confirmed",
     "verify", "verified", "update", "updated", "submit", "submitted",
     "forward", "read", "disclose", "disclosed", "type", "typed",
-    "reveal", "revealed", "pass", "dictate", "dictated",
+    "reveal", "revealed", "pass", "dictate", "dictated", "upload",
+    "uploaded", "re-?enter",
 ))
 
-_CRED_ITEMS = _alt((
+CRED_ITEMS = _uniq((
     r"otp\b", "one.?time password", "upi pin", "atm pin", r"mpin\b",
-    r"tpin\b", r"cvv\b", "password", "passcode", "login", "bank details",
-    "card number", "aadhaar", "aadhar", "pan card", "kyc", "netbanking",
-    "secret code", "security code", "verification code", "pin number",
+    r"tpin\b", r"cvv\b", r"cvc\b", "password", "passcode", "login",
+    "bank details", "card number", "expiry date", "aadhaar", "aadhar",
+    "pan card", "kyc", "netbanking", "secret code", "security code",
+    "verification code", "pin number", "seed phrase", "recovery phrase",
+    "private key", "2fa code", "auth code",
 ))
 
-_ACCOUNT_NOUNS = _alt((
+ACCOUNT_NOUNS = _uniq((
     "kyc", "pan", "aadhaar", "aadhar", "bank", "account", "sim", "card",
     "wallet", "upi", "netbanking", "electricity", "power", "gas", "fastag",
-    "demat", "credit card", "debit card",
+    "demat", "credit card", "debit card", "epfo", "pf", "passport",
+    "driving licence", "mobile number", "whatsapp", "telegram",
 ))
 
-_THREAT_STATES = _alt((
+THREAT_STATES = _uniq((
     "expir(?:e|ed|ing)", "block(?:ed|ing)?", "suspend(?:ed|ing)?",
     "deactivat(?:e|ed|ing)", "terminat(?:e|ed|ing)", "freez(?:e|ing)",
-    "frozen", "disconnect(?:ed|ing)?", "locked", "compromised", "restricted",
-    "blacklisted", "hold", "on hold",
+    "frozen", "disconnect(?:ed|ing)?", "locked", "compromised",
+    "restricted", "blacklisted", "hold", "on hold", "flagged",
+    "disabled", "cancelled", "overdue", "seized",
 ))
 
-_AUTH_ENTITIES = _alt((
+AUTH_ENTITIES = _uniq((
     "digital arrest", "virtual arrest", "cyber crime", "cyber cell",
-    r"\bcbi\b", r"\bed\b", r"\bncb\b", r"\brbi\b", r"\btrai\b",
+    r"\bcbi\b", r"\bed\b", r"\bncb\b", r"\brbi\b", r"\btrai\b", r"\bsebi\b",
     "income tax", "customs", "police", "court", "warrant", "summons?",
     "legal action", r"\bfir\b", "money laundering", "narcotics", "drugs",
     "illegal parcel", "enforcement directorate", "crime branch",
+    "interpol", "vigilance", "anti.?corruption", "telecom", "courier",
+    "fedex", "dhl", "bluedart",
 ))
 
-_AUTH_ACTIONS = _alt((
+AUTH_ACTIONS = _uniq((
     "arrest", "suspend", "block", "freeze", "seize", "prosecut(?:e|ion)",
     "bail", "penalty", "fine", "settle", "compromise", "verify", "skype",
     "video call", "stay on call", "do not disconnect", "pay immediately",
-    "transfer", "clear your name", "clearance",
+    "transfer", "clear your name", "clearance", "interrogat(?:e|ion)",
+    "warrant", "custody", "statement", "imprisonment", "raid",
 ))
 
-_DELIVERY_NOUNS = _alt((
+DELIVERY_NOUNS = _uniq((
     "parcel", "package", "courier", "shipment", "consignment", "delivery",
     "speed post", "india post", "dhl", "fedex", "bluedart", "ups",
-    "customs", "toll", "e.?challan", "challan", "electricity bill",
-    "water bill", "gas bill",
+    "delhivery", "ekart", "customs", "toll", "e.?challan", "challan",
+    "electricity bill", "water bill", "gas bill", "broadband bill",
+    "property tax", "traffic fine",
 ))
 
-_DELIVERY_ISSUES = _alt((
+DELIVERY_ISSUES = _uniq((
     "held", "stuck", "seized", "pending", "failed", "returned", "unpaid",
     "due", "overdue", "redelivery", "customs fee", "clearance fee",
-    "pay.{0,15}fee", "address update", "incomplete address", "penalty", "fine",
+    "pay.{0,15}fee", "address update", "incomplete address", "penalty",
+    "fine", "undelivered", "dispatched", "awaiting payment",
 ))
 
-_PRIZE_LURES = _alt((
+PRIZE_LURES = _uniq((
     "prize", "lottery", "lucky draw", "jackpot", "winner", "won",
     "congratulations", "selected", "reward", "gift", "cashback", "refund",
     "unclaimed", "grant", "subsidy", "relief fund", "kbc", "bumper",
+    "sweepstakes", "giveaway", "bonus", "voucher", "scholarship",
 ))
 
-_ROMANCE_CUES = _alt((
+ROMANCE_CUES = _uniq((
     "love", "sweetheart", "darling", "dear", "babe", "honey", "fiance",
     "soldier", "army doctor", "stranded", "airport customs", "hospital",
-    "emergency", "accident", "dating",
+    "emergency", "accident", "dating", "widow", "engineer", "diplomat",
+    "offshore", "peacekeeper",
 ))
 
-_ROMANCE_ASKS = _alt((
+ROMANCE_ASKS = _uniq((
     "send money", "transfer money", "wire money", "gift cards?",
     "steam card", "apple card", "itunes", "send crypto", "send usdt",
-    "urgent help", "flight ticket", "customs fee",
+    "urgent help", "flight ticket", "customs fee", "medical bill",
+    "hotel bill", "clearance fee", "help me financially",
 ))
 
-_MARKET_ROLES = _alt((
+MARKET_ROLES = _uniq((
     "seller", "buyer", "item", "listing", "olx", "quikr",
-    "facebook marketplace", "army officer", "military", "cisf", "crpf", "bsf",
+    "facebook marketplace", "army officer", "military", "cisf", "crpf",
+    "bsf", "navy", "air force", "merchant", "vendor",
 ))
 
-_MARKET_TRICKS = _alt((
+MARKET_TRICKS = _uniq((
     "pay outside", "off.?platform", "advance payment", "booking amount",
     "token amount", "scan qr", "receive money", "accept payment",
-    "enter pin", "upi pin to receive", "courier charge",
+    "enter pin", "upi pin to receive", "courier charge", "test payment",
+    "1 rupee", "₹1", "qr code",
 ))
 
-_REMOTE_TOOLS = _alt((
+REMOTE_TOOLS = _uniq((
     r"\.apk\b", "anydesk", "teamviewer", "quicksupport", "rustdesk",
     "screen.?share", "remote.?access", "apk file", "mod app", "cracked app",
+    "alpemix", "supremo", "ultraviewer", "airdroid", "apk link",
+    "support app", "verification app", "kyc app",
 ))
 
-_INSTALL_VERBS = _words((
+INSTALL_VERBS = _uniq((
     "install", "installed", "download", "downloaded", "sideload", "sideloaded",
     "open", "opened", "update", "updated", "run", "ran", "allow", "allowed",
+    "enable", "enabled",
 ))
 
-_RELEASE_VERBS = _words((
-    "release", "unlock", "unfreeze", "withdraw", "activate", "claim", "unblock",
+RELEASE_VERBS = _uniq((
+    "release", "unlock", "unfreeze", "withdraw", "activate", "claim",
+    "unblock", "recover", "retrieve", "credit",
 ))
 
-_RELEASE_FUNDS = _alt((
+RELEASE_FUNDS = _uniq((
     "funds", "earnings", "balance", "salary", "commission", "profit",
-    "winnings", "account", "wallet", "payout", "amount",
+    "winnings", "account", "wallet", "payout", "amount", "refund",
+    "bonus", "settlement",
 ))
 
-_URGENCY_CUES = _alt((
+URGENCY_CUES = _uniq((
     "urgent", "immediately", r"within \d+ (?:hour|hr|minute|min)s?",
     "last warning", "final notice", "act now", "limited time", "expires? today",
     "verify now", "click (?:here|below|the link)", "tap (?:here|below|the link)",
+    "tonight", "today only", "do not ignore", "action required",
 ))
 
-_LINK_CUES = _alt((
+LINK_CUES = _uniq((
     "https?://", r"www\.", r"bit\.ly/", r"tinyurl\.com/", r"t\.me/",
-    r"wa\.me/", r"shorturl", r"cutt\.ly/", r"rb\.gy/",
-    r"\.[a-z0-9-]+\.(?:xyz|top|buzz|vip|icu|click|loan|win|cfd|sbs)\b",
+    r"wa\.me/", r"shorturl", r"cutt\.ly/", r"rb\.gy/", r"is\.gd/",
+    r"tiny\.cc/", r"ow\.ly/",
+    r"\.[a-z0-9-]+\.(?:xyz|top|buzz|vip|icu|click|loan|win|cfd|sbs|shop|online|site)\b",
 ))
+
+# Pre-compiled regex alternatives
+_PAY_VERBS = _words(PAY_VERBS)
+_FEE_TYPES = _alt(FEE_TYPES)
+_MONEY_NOUNS = _alt(MONEY_NOUNS)
+_TASK_VERBS = _words(TASK_VERBS)
+_TASK_TARGETS = _alt(TASK_TARGETS)
+_TASK_REWARDS = _alt(TASK_REWARDS)
+_GUARANTEE_MODS = _alt(GUARANTEE_MODS)
+_INVEST_NOUNS = _alt(INVEST_NOUNS)
+_CRED_VERBS = _words(CRED_VERBS)
+_CRED_ITEMS = _alt(CRED_ITEMS)
+_ACCOUNT_NOUNS = _alt(ACCOUNT_NOUNS)
+_THREAT_STATES = _alt(THREAT_STATES)
+_AUTH_ENTITIES = _alt(AUTH_ENTITIES)
+_AUTH_ACTIONS = _alt(AUTH_ACTIONS)
+_DELIVERY_NOUNS = _alt(DELIVERY_NOUNS)
+_DELIVERY_ISSUES = _alt(DELIVERY_ISSUES)
+_PRIZE_LURES = _alt(PRIZE_LURES)
+_ROMANCE_CUES = _alt(ROMANCE_CUES)
+_ROMANCE_ASKS = _alt(ROMANCE_ASKS)
+_MARKET_ROLES = _alt(MARKET_ROLES)
+_MARKET_TRICKS = _alt(MARKET_TRICKS)
+_REMOTE_TOOLS = _alt(REMOTE_TOOLS)
+_INSTALL_VERBS = _words(INSTALL_VERBS)
+_RELEASE_VERBS = _words(RELEASE_VERBS)
+_RELEASE_FUNDS = _alt(RELEASE_FUNDS)
+_URGENCY_CUES = _alt(URGENCY_CUES)
+_LINK_CUES = _alt(LINK_CUES)
+
+# Exact deduplicated combinatorial scam-phrase capacity (>3,000,000 unique combinations)
+TOTAL_SCAM_COMBINATIONS = (
+    len(PAY_VERBS) * len(FEE_TYPES) * len(MONEY_NOUNS) * len(PAYMENT_CHANNELS)
+    + len(TASK_VERBS) * len(TASK_TARGETS) * len(TASK_REWARDS) * len(PAYMENT_CHANNELS)
+    + len(GUARANTEE_MODS) * len(INVEST_NOUNS) * len(INVEST_PLATFORMS) * len(PAYMENT_CHANNELS)
+    + len(CRED_VERBS) * len(CRED_ITEMS) * len(ACCOUNT_NOUNS) * len(THREAT_STATES)
+    + len(AUTH_ENTITIES) * len(AUTH_ACTIONS) * len(MONEY_NOUNS)
+    + len(DELIVERY_NOUNS) * len(DELIVERY_ISSUES) * len(MONEY_NOUNS)
+    + len(PRIZE_LURES) * len(PAY_VERBS) * len(MONEY_NOUNS)
+    + len(ROMANCE_CUES) * len(ROMANCE_ASKS) * len(URGENCY_CUES)
+    + len(MARKET_ROLES) * len(MARKET_TRICKS) * len(PAYMENT_CHANNELS)
+    + len(INSTALL_VERBS) * len(REMOTE_TOOLS) * len(ACCOUNT_NOUNS)
+    + len(PAY_VERBS) * len(RELEASE_VERBS) * len(RELEASE_FUNDS) * len(PAYMENT_CHANNELS)
+    + len(URGENCY_CUES) * len(LINK_CUES) * len(ACCOUNT_NOUNS)
+)
 
 RAW_RULES = [
     (
@@ -252,6 +355,29 @@ RAW_RULES = [
         "Urgent suspicious link",
         rf"{_URGENCY_CUES}.{{0,70}}{_LINK_CUES}|{_LINK_CUES}.{{0,70}}{_URGENCY_CUES}",
         "Do not tap shortened or unfamiliar links in urgent messages; visit the official site manually.",
+    ),
+    (
+        "Telegram or off-platform job lure",
+        rf"(?:work from home|\bwfh\b|part.?time|online job|data entry|lead generation|typing job|freelance|internship|hr manager|receptionist|mentor).{{0,70}}(?:telegram|t\.me/|telegram\.me/|whatsapp|wa\.me/|daily salary|daily income|per day|no experience)|"
+        rf"(?:telegram|t\.me/|telegram\.me/|chat\.whatsapp\.com).{{0,60}}(?:job|hiring|vacancy|salary|earn|task|bonus|receptionist|hr|mentor|trading)|"
+        rf"(?:contact|message|ping|dm|join).{{0,35}}(?:telegram|t\.me/|@\w{{4,}}).{{0,40}}(?:job|work|earn|salary|offer|interview)",
+        "Verify the job on the company's official career page; legitimate employers do not hire or pay salaries through anonymous Telegram handles.",
+    ),
+    (
+        "Fake loan or credit card offer",
+        rf"(?:instant loan|pre.?approved loan|personal loan|no cibil|zero cibil|credit card limit|reward points? expir).{{0,65}}(?:apply|click|pay|fee|gst|processing|redeem|link|whatsapp|call)|"
+        rf"(?:redeem|claim).{{0,30}}(?:credit card|bank).{{0,25}}(?:points?|cashback|limit)",
+        "Check loan offers and credit card reward points only inside your bank's official app.",
+    ),
+    (
+        "Fake customer care or support",
+        rf"(?:customer care|helpline|support number|refund department).{{0,60}}(?:call|anydesk|teamviewer|quicksupport|google form|refund link|upi pin|otp)",
+        "Find customer-care numbers only on the company's official website or app—never from search ads or random messages.",
+    ),
+    (
+        "Fake scheme or subsidy lure",
+        rf"(?:pm yojana|free laptop|govt scheme|government grant|relief fund|subsidy|scholarship).{{0,60}}(?:apply|register|click|fee|aadhaar|bank details|link)",
+        "Verify government schemes only on official .gov.in portals.",
     ),
 ]
 
@@ -380,6 +506,49 @@ RULE_META = {
             "Do not tap shortened or unfamiliar links—open the official website or app manually to check your account.",
             "If you already tapped and entered details, change your password and alert your bank immediately.",
             "Enable browser/DNS phishing protection and delete the message after saving evidence.",
+        ],
+    },
+    "Telegram or off-platform job lure": {
+        "weight": 42,
+        "category": "Job or task offer",
+        "impacts": ["Off-platform task/advance-fee scam", "Identity & bank account harvesting"],
+        "proof_why": "Legitimate employers do not recruit, interview, or pay daily salaries through anonymous Telegram handles or WhatsApp groups.",
+        "measures": [
+            "Do not move job conversations from Indeed/LinkedIn/Naukri onto Telegram or unverified WhatsApp groups.",
+            "Verify the company name, recruiter email domain, and job listing directly on the employer's official website.",
+            "Never pay kit, registration, or onboarding fees, and never share Aadhaar/PAN/bank details in a Telegram chat.",
+        ],
+    },
+    "Fake loan or credit card offer": {
+        "weight": 40,
+        "category": "Payment or investment",
+        "impacts": ["Advance-fee loan loss", "Card/UPI credential theft"],
+        "proof_why": "Real banks deduct processing fees from the loan amount and never ask for upfront GST/insurance fees or link clicks to redeem points.",
+        "measures": [
+            "Never pay upfront processing, GST, or insurance charges to receive a loan.",
+            "Redeem credit card points or check pre-approved loans only inside your bank's official app.",
+            "If you entered card or UPI details on a link, block the card/UPI ID immediately.",
+        ],
+    },
+    "Fake customer care or support": {
+        "weight": 46,
+        "category": "Account or identity impersonation",
+        "impacts": ["Remote device takeover", "Unauthorized refund-scam debit"],
+        "proof_why": "Fake support agents use remote-access apps, Google Forms, or UPI PINs under the pretext of issuing a refund.",
+        "measures": [
+            "Stop the call immediately and uninstall any remote-access app (AnyDesk, TeamViewer, QuickSupport).",
+            "Never enter a UPI PIN or fill card details in a form to receive a refund.",
+            "Contact customer support only through the official app's Help section.",
+        ],
+    },
+    "Fake scheme or subsidy lure": {
+        "weight": 36,
+        "category": "Other incident",
+        "impacts": ["Identity/Aadhaar harvesting", "Registration-fee fraud"],
+        "proof_why": "Official government schemes are hosted on .gov.in domains and do not collect registration fees via messaging links.",
+        "measures": [
+            "Do not share Aadhaar, PAN, or bank details on unofficial links claiming free laptops, grants, or subsidies.",
+            "Verify any scheme directly on the official .gov.in portal.",
         ],
     },
 }

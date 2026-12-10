@@ -2,7 +2,9 @@ import re
 
 from parsing.message import clean, identifiers
 from risk.patterns import COMPILED_RULES, RULE_META
+from verify.links import inspect_links
 from verify.recruiter import compare
+from verify.registries import suggest_registries
 
 NEGATION_PREFIX = re.compile(
     r"(?:never|do not|don't|must not|avoid|beware of|scam alert:?)\s+(?:ever\s+)?$",
@@ -24,12 +26,14 @@ def _assess_potential(flags: list[str], ids: dict, text: str) -> tuple[dict, lis
         score = 35 if has_ids else (20 if len(text.split()) < 6 else 10)
         level = "Moderate" if has_ids else "Low"
         summary = (
-            "Contains payment or contact identifiers without a known scam phrase—verify the sender before acting."
+            "You entered a link, email, or payment ID without the full message. "
+            "Check the Link & Domain details below, and paste the full message they sent you for a complete scam check."
             if has_ids
-            else "No known scam pattern matched, though new or unusually phrased scams can still exist."
+            else "No known scam phrases found. If something still feels off, never pay upfront fees or share OTPs/PINs."
         )
         measures = [
-            "Verify the sender using an official phone number or website you look up yourself.",
+            "Paste the full message (not just the email or link) if you received an offer, alert, or payment request.",
+            "Verify the sender using an official phone number or website you look up yourself on Google.",
             "Never share OTPs, PINs, or send money to unverified accounts under time pressure.",
         ]
         if has_ids:
@@ -82,23 +86,45 @@ def scan(message: str) -> dict:
     text = clean(message)
     flags = []
     checks = []
+    proof_details = []
     for label, pattern, check in COMPILED_RULES:
         for match in pattern.finditer(text):
             prefix = text[max(0, match.start() - 35):match.start()]
             if NEGATION_PREFIX.search(prefix):
                 continue
+            snippet = match.group(0).strip()
             flags.append(label)
             checks.append(check)
+            why = RULE_META[label].get("proof_why") or check
+            proof_details.append({
+                "scam_type": label,
+                "matched_text": snippet[:140],
+                "proof": f"Matched '{snippet[:100]}' — {why}",
+            })
             break
     ids = identifiers(text)
+    link_analysis = inspect_links(ids)
+    authority_checks = suggest_registries(text, flags, ids, link_analysis)
     email = re.search(r"Recruiter email:\s*([^\s]+)", message, re.I)
     website = re.search(r"Company website:\s*([^\s]+)", message, re.I)
     if email and website:
         checks.append(compare(email[1], website[1]))
+    for item in link_analysis:
+        if item["risk"] in ("High", "Verify") and item["proof"] not in checks:
+            checks.append(item["proof"])
     verdict = "Warning signs found" if flags else "No known flags found"
     if not flags and (len(text.split()) < 6 or ids):
         verdict = "Unsure"
     potential, measures, suggested_category = _assess_potential(flags, ids, text)
+    if any(item["risk"] == "High" for item in link_analysis) and potential["score"] < 55:
+        potential["score"] = min(98, potential["score"] + 25)
+        if potential["score"] >= 52:
+            potential["level"] = "High"
+        if "Suspicious or off-platform link" not in potential["impacts"]:
+            potential["impacts"].append("Suspicious or off-platform link")
+    for item in link_analysis:
+        if item["risk"] in ("High", "Verify") and item["proof"] not in measures:
+            measures.append(item["proof"])
     financial_risk = bool(MONEY_SIGNAL.search(text)) and bool(
         flags or ids or any(w in text.lower() for w in ("paid", "debited", "lost", "transferred", "utr", "upi"))
     )
@@ -133,7 +159,10 @@ def scan(message: str) -> dict:
         "verdict": verdict,
         "confidence": "Moderate" if flags else "Limited",
         "flags": flags,
+        "proof_details": proof_details,
         "identifiers": ids,
+        "link_analysis": link_analysis,
+        "authority_checks": authority_checks,
         "next_checks": checks
         or ["Check the sender through an official channel you find independently."],
         "potential": potential,
